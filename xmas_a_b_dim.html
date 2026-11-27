@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Στολίζω το δέντρο</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&display=swap">
+<style>
+:root{--bg:#0d1b3a;--card:#16294f;--card2:#1d3563;--fg:#f4f7ff;--mut:#b9c6e6;--acc:#ffd23f;--ok:#3ecf7a;--bad:#ff6b6b;--line:#2c4a85;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 16px/1.4 'Comfortaa',system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px)) 24px max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font-size:1.45rem;text-align:center;text-wrap:balance}
+.sub{margin:0;text-align:center;color:var(--mut);font-size:.9rem;text-wrap:balance}
+.missions{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:700;white-space:nowrap}
+.chip.done{background:#16513a;border-color:var(--ok)}
+.scene{position:relative;width:100%;border-radius:20px;overflow:hidden;border:3px solid var(--line);background:#0f2347;line-height:0}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.it{cursor:grab}
+.sn{animation:fall linear infinite;pointer-events:none}
+@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(520px)}}
+@media (prefers-reduced-motion:reduce){.sn{animation:none}}
+.win{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(9,18,40,.72);line-height:1.4;text-align:center;padding:16px;pointer-events:none}
+.win.on{display:flex}
+.win div{background:var(--card2);border:3px solid var(--acc);border-radius:20px;padding:14px 18px;font-size:1.15rem;font-weight:700;text-wrap:balance}
+.bin{border:3px dashed var(--line);border-radius:14px;padding:8px;text-align:center;color:var(--mut);font-size:.9rem}
+.bin.hot{border-color:var(--bad);background:#4a2030;color:#fff}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.pi{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:6px 2px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--fg);font:inherit;font-size:.7rem;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.pi .em{font-size:1.9rem;line-height:1.1}
+.pi.sel{border-color:var(--acc);background:#3a3a1d;transform:scale(1.05)}
+.ball{width:28px;height:28px;border-radius:50%;box-shadow:inset -5px -5px 8px rgba(0,0,0,.3),inset 4px 4px 6px rgba(255,255,255,.5)}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btn{background:var(--card2);color:var(--fg);border:2px solid var(--line);border-radius:14px;padding:9px 14px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;min-height:44px}
+.btn:active{transform:scale(.97)}
+.hint{margin:0;text-align:center;color:var(--mut);font-size:.82rem;text-wrap:balance}
+.ghost{position:fixed;z-index:50;pointer-events:none;font-size:2.4rem;transform:translate(-50%,-50%);line-height:1}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>🎄 Στολίζω το δέντρο με ξωτικά, αγγελάκια και τον Άγιο Βασίλη 🎅</h1>
+  <p class="sub">Διάλεξε ένα στολίδι και πάτα στην εικόνα, ή σύρε το πάνω στο δέντρο.</p>
+  <div class="missions" id="missions" aria-live="polite"></div>
+  <div class="scene" id="scene">
+    <svg id="svg" viewBox="0 0 400 500" role="img" aria-label="Χριστουγεννιάτικο δέντρο για στολισμό">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1736"/><stop offset="1" stop-color="#25508f"/></linearGradient>
+      </defs>
+      <rect width="400" height="500" fill="url(#sky)"/>
+      <circle cx="335" cy="62" r="24" fill="#fff6cc"/><circle cx="346" cy="55" r="22" fill="#0e2146" opacity=".0"/>
+      <g fill="#fff" opacity=".85"><circle cx="40" cy="50" r="1.6"/><circle cx="90" cy="110" r="1.2"/><circle cx="150" cy="40" r="1.5"/><circle cx="260" cy="80" r="1.3"/><circle cx="300" cy="140" r="1.1"/><circle cx="360" cy="190" r="1.5"/><circle cx="30" cy="190" r="1.2"/><circle cx="110" cy="260" r="1"/><circle cx="240" cy="30" r="1.4"/></g>
+      <ellipse cx="200" cy="470" rx="250" ry="50" fill="#e9f2ff"/>
+      <ellipse cx="200" cy="468" rx="250" ry="46" fill="#f8fbff"/>
+      <rect x="178" y="372" width="44" height="72" rx="4" fill="#7a4a24"/>
+      <polygon points="200,150 62,372 338,372" fill="#1f7a3d"/>
+      <polygon points="200,95 82,282 318,282" fill="#2a9150"/>
+      <polygon points="200,45 108,196 292,196" fill="#35a862"/>
+      <g fill="#fff" opacity=".9"><ellipse cx="200" cy="48" rx="14" ry="5"/><ellipse cx="150" cy="195" rx="20" ry="5"/><ellipse cx="250" cy="196" rx="20" ry="5"/><ellipse cx="126" cy="282" rx="22" ry="5"/><ellipse cx="274" cy="282" rx="22" ry="5"/></g>
+      <g id="items"></g>
+      <g id="snow"></g>
+      <g id="bubble" style="pointer-events:none"></g>
+    </svg>
+    <div class="win" id="win"><div>🎉 Μπράβο! Το δέντρο στολίστηκε και τα ξωτικά χαίρονται! Καλά Χριστούγεννα! 🎄</div></div>
+  </div>
+  <div class="bin" id="bin">🗑️ Σύρε ένα στολίδι εδώ για να το σβήσεις</div>
+  <div class="pal" id="pal" role="group" aria-label="Στολίδια"></div>
+  <div class="row"><button class="btn" id="undo">↩️ Αναίρεση</button><button class="btn" id="clear">🗑️ Καθαρισμός</button></div>
+  <p class="hint">Πάτα ένα ξωτικό 🧝, ένα αγγελάκι 👼 ή τον Άγιο Βασίλη 🎅 για να σου πει κάτι! Στην Πληροφορική λέμε «σύρω και αφήνω» (drag and drop).</p>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const TYPES=[
+ {t:'star',em:'⭐',name:'Αστέρι',size:46,cat:'star'},
+ {t:'ballR',ball:'#e63946',name:'Κόκκινη',cat:'ball'},
+ {t:'ballB',ball:'#2f80ed',name:'Μπλε',cat:'ball'},
+ {t:'ballY',ball:'#ffd23f',name:'Χρυσή',cat:'ball'},
+ {t:'gift',em:'🎁',name:'Δώρο',size:40,cat:'gift'},
+ {t:'bell',em:'🔔',name:'Καμπάνα',size:34,cat:'other'},
+ {t:'candy',em:'🍭',name:'Γλυκό',size:34,cat:'other'},
+ {t:'snow',em:'❄️',name:'Νιφάδα',size:34,cat:'other'},
+ {t:'elf1',em:'🧝‍♀️',name:'Ξωτικό',size:58,cat:'elf',elf:1},
+ {t:'elf2',em:'🧝‍♂️',name:'Ξωτικό',size:58,cat:'elf',elf:1},
+ {t:'elf3',em:'🧝',name:'Ξωτικό',size:58,cat:'elf',elf:1},
+ {t:'santa',em:'🎅',name:'Άγιος Βασίλης',size:60,cat:'other',elf:1,say:['Ho ho ho! Καλά Χριστούγεννα!','Έχω δώρα για όλα τα παιδιά! 🎁','Ήταν καλά τα παιδιά φέτος;']},
+ {t:'angel1',em:'👼',name:'Αγγελάκι',size:50,cat:'other',elf:1,say:['Ειρήνη και χαρά! ✨','Καλά Χριστούγεννα! 🕊️','Φωτίζω το δέντρο!']},
+ {t:'angel2',em:'👼🏽',name:'Αγγελάκι',size:50,cat:'other',elf:1,say:['Ειρήνη και χαρά! ✨','Καλά Χριστούγεννα! 🕊️','Φωτίζω το δέντρο!']}
+];
+const BY=Object.fromEntries(TYPES.map(x=>[x.t,x]));
+const GOALS=[['star','⭐ Αστέρι',1],['ball','🔴 Μπάλες',3],['gift','🎁 Δώρο',1],['elf','🧝 Ξωτικά',2]];
+const WISH=['Καλά Χριστούγεννα! 🎄','Ho ho ho!','Τι ωραίο δέντρο!','Χρόνια πολλά! ✨','Μου αρέσουν τα στολίδια!'];
+let items=[],nid=1,sel=null,bubble=null,won=false;
+const svg=$('#svg'),gI=$('#items'),gB=$('#bubble'),gS=$('#snow'),bin=$('#bin'),win=$('#win');
+// snow
+for(let i=0;i<26;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('class','sn');c.setAttribute('cx',(i*37)%400);c.setAttribute('cy',0);c.setAttribute('r',1.6+(i%3)*.7);c.setAttribute('fill','#fff');c.setAttribute('opacity','.8');c.style.animationDuration=(7+(i%6)*2)+'s';c.style.animationDelay=(-i*0.9)+'s';gS.appendChild(c)}
+// palette
+const pal=$('#pal');
+TYPES.forEach(x=>{const b=document.createElement('button');b.className='pi';b.dataset.t=x.t;b.type='button';b.setAttribute('aria-label',x.name);
+ b.innerHTML=(x.ball?`<span class="ball" style="background:${x.ball}"></span>`:`<span class="em">${x.em}</span>`)+`<span>${x.name}</span>`;pal.appendChild(b)});
+function pt(cx,cy){const p=svg.createSVGPoint();p.x=cx;p.y=cy;const m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:200,y:250}}
+function inScene(cx,cy){const r=svg.getBoundingClientRect();return cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom}
+function inBin(cx,cy){const r=bin.getBoundingClientRect();return cx>=r.left-6&&cx<=r.right+6&&cy>=r.top-6&&cy<=r.bottom+6}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function add(t,x,y){if(items.length>=70)return;items.push({id:nid++,t,x:clamp(x,20,380),y:clamp(y,25,480)});render();check()}
+function render(){
+ gI.innerHTML='';
+ items.forEach(it=>{const d=BY[it.t];const g=document.createElementNS(NS,'g');g.setAttribute('class','it');g.dataset.id=it.id;g.setAttribute('transform',`translate(${it.x},${it.y})`);
+  let inner='<circle r="28" fill="transparent"/>';
+  if(d.ball)inner+=`<rect x="-4" y="-21" width="8" height="6" rx="2" fill="#ccc"/><circle r="15" fill="${d.ball}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><ellipse cx="-5" cy="-6" rx="4" ry="3" fill="#fff" opacity=".6"/>`;
+  else inner+=`<text text-anchor="middle" dominant-baseline="central" font-size="${d.size}" style="pointer-events:none">${d.em}</text>`;
+  g.innerHTML=inner;gI.appendChild(g)});
+ gB.innerHTML='';
+ if(bubble){const w=bubble.text.length*7.4+22;const x=clamp(bubble.x-w/2,4,396-w);
+  gB.innerHTML=`<g><rect x="${x}" y="${bubble.y-70}" width="${w}" height="28" rx="12" fill="#fff"/><polygon points="${bubble.x-6},${bubble.y-43} ${bubble.x+6},${bubble.y-43} ${bubble.x},${bubble.y-34}" fill="#fff"/><text x="${x+w/2}" y="${bubble.y-52}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14305f" font-family="Comfortaa,system-ui,sans-serif">${bubble.text}</text></g>`}
+}
+function counts(){const c={};items.forEach(i=>{const k=BY[i.t].cat;c[k]=(c[k]||0)+1});return c}
+function check(){
+ const c=counts();let all=true;const m=$('#missions');m.innerHTML='';
+ GOALS.forEach(([k,l,n])=>{const v=c[k]||0,ok=v>=n;if(!ok)all=false;const s=document.createElement('span');s.className='chip'+(ok?' done':'');s.textContent=(ok?'✔ ':'')+l+' '+Math.min(v,n)+'/'+n;m.appendChild(s)});
+ if(all&&!won){won=true;win.classList.add('on');setTimeout(()=>win.classList.remove('on'),3500)}
+ if(!all)won=false;
+}
+// selection
+function setSel(t){sel=t;document.querySelectorAll('.pi').forEach(b=>b.classList.toggle('sel',b.dataset.t===t))}
+// pointer logic
+let drag=null,ghost=null;
+function endDrag(){if(ghost){ghost.remove();ghost=null}bin.classList.remove('hot');drag=null}
+pal.addEventListener('pointerdown',e=>{const b=e.target.closest('.pi');if(!b)return;e.preventDefault();drag={k:'pal',t:b.dataset.t,sx:e.clientX,sy:e.clientY,moved:false}});
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.it');e.preventDefault();
+ if(g){const it=items.find(i=>i.id==g.dataset.id);if(!it)return;const p=pt(e.clientX,e.clientY);drag={k:'item',id:it.id,ox:it.x-p.x,oy:it.y-p.y,sx:e.clientX,sy:e.clientY,moved:false};bubble=null}
+ else drag={k:'bg',sx:e.clientX,sy:e.clientY,moved:false}});
+window.addEventListener('pointermove',e=>{if(!drag)return;
+ if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>7){drag.moved=true;
+  if(drag.k==='pal'){const d=BY[drag.t];ghost=document.createElement('div');ghost.className='ghost';ghost.textContent=d.ball?'🔴':d.em;if(d.ball){ghost.textContent='';ghost.style.cssText+=`width:30px;height:30px;border-radius:50%;background:${d.ball}`}document.body.appendChild(ghost)}}
+ if(!drag.moved)return;
+ if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'}
+ if(drag.k==='item'){const it=items.find(i=>i.id===drag.id);if(it){const p=pt(e.clientX,e.clientY);it.x=clamp(p.x+drag.ox,15,385);it.y=clamp(p.y+drag.oy,20,485);render();bin.classList.toggle('hot',inBin(e.clientX,e.clientY))}}
+});
+function finish(e,cancel){if(!drag)return;const d=drag;
+ if(!cancel){
+  if(d.k==='pal'){if(!d.moved){setSel(sel===d.t?null:d.t)}else if(inScene(e.clientX,e.clientY)){const p=pt(e.clientX,e.clientY);add(d.t,p.x,p.y);setSel(d.t)}}
+  else if(d.k==='bg'){if(!d.moved&&sel){const p=pt(e.clientX,e.clientY);add(sel,p.x,p.y)}else if(!d.moved){bubble=null;render()}}
+  else if(d.k==='item'){const it=items.find(i=>i.id===d.id);
+   if(it){if(d.moved&&inBin(e.clientX,e.clientY)){items=items.filter(i=>i.id!==it.id);render();check()}
+    else if(!d.moved&&BY[it.t].elf){bubble={x:it.x,y:it.y-18,text:(BY[it.t].say||WISH)[Math.floor(Math.random()*(BY[it.t].say||WISH).length)]};render();clearTimeout(finish.t);finish.t=setTimeout(()=>{bubble=null;render()},2200)}
+    else check()}}}
+ endDrag()}
+window.addEventListener('pointerup',e=>finish(e,false));
+window.addEventListener('pointercancel',e=>finish(e,true));
+// keyboard for palette
+pal.addEventListener('click',e=>{if(e.detail!==0)return;const b=e.target.closest('.pi');if(b)setSel(sel===b.dataset.t?null:b.dataset.t)});
+$('#undo').onclick=()=>{items.pop();render();check()};
+$('#clear').onclick=()=>{items=[];bubble=null;won=false;render();check()};
+setSel('star');render();check();
+window.__xmas={get items(){return items},get sel(){return sel}};
+</script>
+</body>
+</html>

@@ -67,7 +67,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   </div>
   <div class="bin" id="bin">🗑️ Σύρε ένα στολίδι εδώ για να το σβήσεις</div>
   <div class="pal" id="pal" role="group" aria-label="Στολίδια"></div>
-  <div class="row"><button class="btn" id="undo">↩️ Αναίρεση</button><button class="btn" id="clear">🗑️ Καθαρισμός</button></div>
+  <div class="row"><button class="btn" id="undo">↩️ Αναίρεση</button><button class="btn" id="clear">🗑️ Καθαρισμός</button><button class="btn" id="fs" hidden>⛶ Πλήρης οθόνη</button></div>
   <p class="hint">Πάτα ένα ξωτικό 🧝, ένα αγγελάκι 👼 ή τον Άγιο Βασίλη 🎅 για να σου πει κάτι! Στην Πληροφορική λέμε «σύρω και αφήνω» (drag and drop).</p>
 </main>
 <script>
@@ -154,6 +154,13 @@ window.addEventListener('pointercancel',e=>finish(e,true));
 pal.addEventListener('click',e=>{if(e.detail!==0)return;const b=e.target.closest('.pi');if(b)setSel(sel===b.dataset.t?null:b.dataset.t)});
 $('#undo').onclick=()=>{items.pop();render();check()};
 $('#clear').onclick=()=>{items=[];bubble=null;won=false;render();check()};
+const fs=$('#fs'),de=document.documentElement;
+if(de.requestFullscreen||de.webkitRequestFullscreen){fs.hidden=false;
+ fs.onclick=()=>{try{const on=document.fullscreenElement||document.webkitFullscreenElement;
+  if(on){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+  else{const r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de);if(r&&r.catch)r.catch(()=>{fs.hidden=true})}}catch(e){fs.hidden=true}};
+ const upd=()=>{fs.textContent=(document.fullscreenElement||document.webkitFullscreenElement)?'✖ Έξοδος από πλήρη οθόνη':'⛶ Πλήρης οθόνη'};
+ document.addEventListener('fullscreenchange',upd);document.addEventListener('webkitfullscreenchange',upd)}
 setSel('star');render();check();
 window.__xmas={get items(){return items},get sel(){return sel}};
 </script>

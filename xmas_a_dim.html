@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Χριστούγεννα και Πληροφορική Α΄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f9fe;--fg:#1d2b3a;--muted:#5b6b7b;--mint:#d6ecfb;--mint2:#c2e2f7;--mintb:#8cc4ec;--card:#ffffff;--accent:#1f5fae;--ok:#1e9e57;--bad:#e4572e;--sel:#ffe9a8;--lilac:#ffe6cc;--lilacb:#f2b36d;--lilacf:#6b3a07;--orange:#fff6c8;--orangeb:#e6cf5a;--orangef:#5a4a00;--ink:#1d2b3a;--shadow:0 2px 8px rgba(30,60,50,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a24;--fg:#e8f1f8;--muted:#a6b9c9;--mint:#1d3347;--mint2:#25415a;--mintb:#4a82ad;--card:#172736;--accent:#8fc0ff;--ok:#4cd68a;--bad:#ff8a65;--sel:#5a4a14;--lilac:#5a3a14;--lilacb:#d08a38;--lilacf:#ffe9cf;--orange:#4a4315;--orangeb:#a8942f;--orangef:#fff6c8;--shadow:0 2px 8px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a24;--fg:#e8f1f8;--muted:#a6b9c9;--mint:#1d3347;--mint2:#25415a;--mintb:#4a82ad;--card:#172736;--accent:#8fc0ff;--ok:#4cd68a;--bad:#ff8a65;--sel:#5a4a14;--lilac:#5a3a14;--lilacb:#d08a38;--lilacf:#ffe9cf;--orange:#4a4315;--orangeb:#a8942f;--orangef:#fff6c8;--shadow:0 2px 8px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:"Comfortaa","Comic Sans MS","Trebuchet MS",system-ui,sans-serif;font-size:17px;line-height:1.45;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{background:var(--mint);border:3px solid var(--mintb);border-radius:22px;padding:14px 16px;text-align:center}
+h1{margin:0;font-size:1.45rem;color:var(--accent);text-wrap:balance}
+.sub{color:var(--muted);font-size:.9rem;margin-top:2px}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;justify-content:center}
+.who label{display:flex;gap:6px;align-items:center;font-size:.95rem}
+.who input{font:inherit;padding:6px 10px;border-radius:12px;border:2px solid var(--mintb);background:var(--card);color:var(--fg);min-width:0;width:min(220px,58vw)}
+.who input.cl{width:90px}
+.prog{margin-top:8px;font-size:1.05rem;min-height:1.6rem;letter-spacing:1px;word-break:break-all}
+.theory{background:var(--orange);border:3px solid var(--orangeb);border-radius:22px;padding:14px 16px;color:var(--orangef)}
+.theory h2{margin:0 0 6px;font-size:1.2rem}
+.theory p{margin:6px 0;font-size:.95rem}
+.ex{background:var(--mint);border:3px solid var(--mintb);border-radius:22px;padding:12px;box-shadow:var(--shadow)}
+.ex.done{border-color:var(--ok)}
+.hd{display:flex;gap:10px;align-items:center;margin-bottom:12px;background:var(--lilac);border:3px solid var(--lilacb);border-radius:18px;padding:8px 10px;color:var(--lilacf)}
+.num{flex:none;width:38px;height:38px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:700}
+.tt{flex:1;min-width:0}
+.tt h2{margin:0;font-size:1.05rem;text-wrap:balance}
+.tt p{margin:3px 0 0;font-size:.88rem}
+.say{flex:none;border:0;background:var(--card);border-radius:50%;width:40px;height:40px;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow)}
+.badge{display:none;font-size:1.6rem}
+.ex.done .badge{display:block;animation:pop .5s}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.4)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.shake{animation:shake .35s}
+.body{display:flex;flex-direction:column;gap:8px}
+.q{background:var(--card);border:3px solid transparent;border-radius:16px;padding:8px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.95rem}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--bad)}
+.q .t{flex:1 1 200px;min-width:0}
+.btn{font:inherit;border:3px solid var(--mintb);background:var(--card);color:var(--fg);border-radius:14px;padding:5px 12px;cursor:pointer;min-width:44px;min-height:44px}
+.btn.sel{border-color:var(--accent);background:var(--sel)}
+.btn.m0{background:#ffd9d9;border-color:#e57373;color:#1d2b3a}.btn.m1{background:#d9e8ff;border-color:#6c9cf0;color:#1d2b3a}.btn.m2{background:#e6d9ff;border-color:#9b7be0;color:#1d2b3a}.btn.m3{background:#d9f5d9;border-color:#5cc06b;color:#1d2b3a}.btn.m4{background:#ffe9c7;border-color:#e9a100;color:#1d2b3a}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.q input{font:inherit;width:3.4em;text-align:center;padding:4px;border-radius:10px;border:2px solid var(--mintb);background:var(--card);color:var(--fg)}
+.q input.w{width:6.5em}
+.ft{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.msg{font-size:.9rem}
+.chk{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gridw{display:grid;gap:3px;width:100%}
+.gridw.full{max-width:calc(var(--n)*46px)}
+.cell{font:inherit;font-weight:700;font-size:1rem;aspect-ratio:1;min-width:0;padding:0;border:2px solid var(--lilacb);border-radius:8px;background:#fff;color:#1d2b3a;cursor:pointer;display:grid;place-items:center}
+.cell.on{background:#222;color:#fff}
+.cell.gy{background:#b9c1d0}
+.cell.circ{border-radius:50%}
+.cdig{text-align:center;font-weight:700;font-size:1.05rem}
+.side{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;width:100%}
+.side>.gridw{flex:0 0 auto;width:min(100%,calc(var(--n)*44px))}
+.side .txt{flex:1 1 180px;min-width:0;font-size:.92rem}
+.pal{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.sw{min-height:42px;padding:3px 10px;border-radius:21px;border:3px solid #9aa5b8;cursor:pointer;font:inherit;font-size:.78rem;font-weight:700;color:#1d2b3a}
+.sw.on{outline:3px solid var(--fg)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;width:100%}.mt .col{display:flex;flex-direction:column;gap:8px}
+.mt .btn{font-size:.85rem;font-weight:700;min-height:52px}
+.q textarea,.q input.full{font:inherit;width:100%;padding:8px 10px;border-radius:12px;border:2px solid var(--mintb);background:var(--card);color:var(--fg);text-align:left}.q input.full{flex:1 1 100%}.stair{display:flex;flex-direction:column;gap:6px;width:100%}.stair .q{padding:6px 10px}.lbl{font-weight:700;font-size:.85rem;color:var(--muted)}.story{background:var(--orange);color:var(--orangef);border-radius:14px;padding:10px 12px;font-size:.92rem;width:100%}.cv{width:100%;aspect-ratio:4/3;background:#fff;border-radius:12px;border:3px dashed var(--lilacb);touch-action:none;display:block}.panels{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.panels>div{min-width:0}.stars{display:flex;gap:6px;flex-wrap:wrap;width:100%}.star{font-size:2rem;background:none;border:0;cursor:pointer;padding:0 4px;color:#c9a227}.star small{display:block;font-size:.6rem;color:var(--muted)}.code{font-size:.8rem;letter-spacing:2px;line-height:1.6;color:var(--muted)}
+.fin{text-align:center;font-size:1.4rem;display:none}.fin.on{display:block}
+@media(max-width:420px){body{font-size:15.5px}}
+</style><style>
+.sg{display:flex;flex-direction:column;align-items:center;gap:2px}.sg svg{width:54px;height:54px;display:block}
+.sc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;min-width:0;flex:1 1 90px}.sc svg{width:100%;max-width:150px;height:auto}
+.ord{display:flex;flex-wrap:wrap;gap:6px;width:100%}.chosen{width:100%;font-size:.92rem;background:var(--lilac);color:var(--lilacf);border-radius:12px;padding:6px 10px;min-height:2.2em}
+.ws{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:100%;max-width:440px}
+.ws .cell{font-size:.95rem;border-radius:6px;border-width:1px;padding:0;min-height:28px}.ws .cell.f0{background:#ffd9d9}.ws .cell.f1{background:#d9e8ff}.ws .cell.f2{background:#e6d9ff}.ws .cell.f3{background:#d9f5d9}.ws .cell.f4{background:#ffe9c7}.ws .cell.f5{background:#ffd9f0}.ws .cell.f6{background:#d9f5f5}.ws .cell.f7{background:#f0f0c0}.ws .cell.st{outline:3px solid var(--accent)}
+.wl{display:flex;flex-wrap:wrap;gap:6px;width:100%}.wl span{background:var(--card);border-radius:12px;padding:3px 10px;font-weight:700;font-size:.85rem}.wl span.ok{background:var(--ok);color:#fff;text-decoration:line-through}
+.tools{display:flex;flex-wrap:wrap;gap:6px;width:100%;align-items:center}.tools .sw{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%}.tools .sw.on{outline:4px solid var(--fg);outline-offset:1px}.tools .btn{font-size:.85rem}.tools .btn.sel{background:var(--sel)}
+.dip{background:linear-gradient(135deg,#fff6c8,#ffe6cc);color:#5a3a07;border:5px double #e0a030;border-radius:22px;padding:18px 14px;font-size:1rem}.dip b{font-size:1.5rem;display:block;margin:4px 0}
+.ws{max-width:480px}.ws .cell{font-size:.85rem;min-height:0}
+.cwg{display:grid;gap:2px;width:100%;max-width:440px}.cwx{aspect-ratio:1}.cwc{position:relative;aspect-ratio:1}.cwc input{width:100%;height:100%;padding:0;border-radius:6px;border:2px solid var(--lilacb);text-align:center;font:inherit;font-weight:700;font-size:1rem;text-transform:uppercase;background:var(--card);color:var(--fg);min-width:0}.cwn{position:absolute;top:1px;left:3px;font-size:.55rem;font-weight:700;color:var(--muted);pointer-events:none;z-index:1}
+.cwl{display:flex;flex-direction:column;gap:8px;width:100%;font-size:.88rem}.cwl>div{display:flex;flex-direction:column;gap:3px}
+@media print{
+:root:root:root{--bg:#fff;--fg:#1d2b3a;--muted:#5b6b7b;--mint:#d6ecfb;--mintb:#8cc4ec;--card:#fff;--lilac:#ffe6cc;--lilacb:#f2b36d;--lilacf:#6b3a07;--orange:#fff6c8;--orangeb:#e6cf5a;--orangef:#5a4a00;--accent:#1f5fae;--shadow:none;color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff;font-size:13px;padding:0}
+#fs,#pr,.say,.ft,.tools,.badge{display:none!important}
+.ex,.theory,header,.dip{break-inside:avoid}.q{break-inside:avoid}
+.ex{box-shadow:none}.wrap{max-width:none}
+.ws,.cwg{max-width:360px}
+}
+</style>
+<style>.mail{display:flex;flex-direction:column;gap:6px;width:100%}.mrow{text-align:left;width:100%;border-radius:12px}.mrow.sel{background:#ffd9d9;border-color:#d62828}.exth{background:var(--orange);color:var(--orangef);border:2px solid var(--orangeb);border-radius:14px;padding:8px 12px;font-size:.92rem;line-height:1.45;margin:8px 0}.ws{display:grid;gap:2px;width:100%;max-width:420px}.ws .cell{font-size:1rem;border-radius:6px;border-width:1px;padding:0;min-height:0;aspect-ratio:1}.ws .cell.f0{background:#ffd9d9}.ws .cell.f1{background:#d9e8ff}.ws .cell.f2{background:#e6d9ff}.ws .cell.f3{background:#d9f5d9}.ws .cell.f4{background:#ffe9c7}.ws .cell.f5{background:#ffd9f0}.ws .cell.f6{background:#d9f5f5}.ws .cell.f7{background:#f0f0c0}.ws .cell.st{outline:3px solid var(--accent)}.wl{display:flex;flex-wrap:wrap;gap:6px;width:100%}.wl span{background:var(--card);border-radius:12px;padding:3px 10px;font-weight:700;font-size:.9rem}.wl span.ok{background:var(--ok);color:#fff;text-decoration:line-through}.big{font-size:2rem!important;line-height:1.2}.arena{position:relative;height:220px;width:100%;background:var(--card);border-radius:14px;overflow:hidden}.arena .star{position:absolute;font-size:2.2rem;background:none;border:0;cursor:pointer;padding:0}.tray,.dest{display:flex;flex-wrap:wrap;gap:8px;width:100%}.dest .fold{flex:1 1 90px;min-height:90px;border:3px dashed var(--mintb);border-radius:14px;background:var(--card);padding:6px;text-align:center;font-weight:700}.dest .fold.hit{background:var(--mint2)}.file{font-size:2rem;background:var(--card);border:2px solid var(--mintb);border-radius:12px;padding:4px 10px;touch-action:none;cursor:grab;user-select:none}.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:420px}.mem .cd{aspect-ratio:1;font-size:1.6rem;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;border:3px solid var(--mintb);background:var(--lilac);color:var(--lilacf);cursor:pointer;padding:2px;font-weight:700;line-height:1.1}.mem .cd.up{background:var(--card);color:var(--fg)}.mem .cd.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.mem .cd .w{font-size:.8rem}.pw{display:flex;flex-direction:column;gap:3px;font-size:.92rem;width:100%}</style><style>.ex{display:none}.ex.cur{display:block}
+.nav{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.nav #pos{font-weight:700;color:var(--accent)}.nav .btn:disabled{opacity:.4}#nx{background:var(--accent);color:#fff;border-color:var(--accent)}
+#dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}#dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--mintb);background:var(--card);cursor:pointer}#dots i.on{border-color:var(--accent);background:var(--accent)}#dots i.dn{background:var(--ok);border-color:var(--ok)}
+.ordp{display:flex;flex-wrap:wrap;gap:6px;width:100%}.ob:disabled{opacity:.35}.chosen{width:100%;background:var(--lilac);color:var(--lilacf);border-radius:12px;padding:6px 10px;font-size:.92rem;display:flex;flex-direction:column;gap:2px}
+.asg{display:flex;flex-direction:column;gap:6px;width:100%}.arow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;border-bottom:1px dashed var(--mintb);padding-bottom:6px}.an{font-weight:700;flex:1 1 120px}.agr{display:flex;gap:4px;flex-wrap:wrap}.ab{min-height:38px;padding:3px 10px;font-size:.85rem}
+.mem,.pw{width:100%}
+.theory details{margin:4px 0;background:rgba(255,255,255,.35);border-radius:12px;padding:6px 10px}.theory summary{cursor:pointer;font-weight:700}
+@media print{.ex{display:block!important}.nav,#dots{display:none!important}}</style><style>.typ{display:flex;flex-direction:column;gap:8px;width:100%}.trow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tp{font-size:1.6rem;min-width:70px;flex:1 1 140px;font-weight:700}.tin{font:inherit;font-size:1.1rem;flex:1 1 160px;padding:8px 10px;border-radius:12px;border:2px solid var(--mintb);background:var(--card);color:var(--fg);min-width:0}
+.hpic{display:flex;justify-content:center;width:100%}.hword{font-size:1.8rem;font-weight:700;letter-spacing:2px;text-align:center;width:100%;word-break:break-word}.hword.lost{color:var(--bad);font-size:1.2rem}.hkb{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;width:100%}.hk{min-width:38px;min-height:42px;padding:2px 6px;font-weight:700}.hk.good{background:var(--ok);color:#fff;border-color:var(--ok)}.hk.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.pxg{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:100%;max-width:340px;margin:0 auto}.pxc{aspect-ratio:1;border:1px solid #bbb;border-radius:3px;background:#fff;padding:0;cursor:pointer}.cv{width:100%;aspect-ratio:4/3;background:#fff;border:3px solid var(--mintb);border-radius:14px;touch-action:none;cursor:crosshair}</style>
+</head><body>
+<div class="wrap">
+<header>
+ <h1>🎄 Χριστούγεννα και Πληροφορική ⭐</h1>
+ <div class="sub">Πληροφορική • Α΄–Β΄ Δημοτικού • 16 δραστηριότητες</div>
+ <div class="who"><label>Όνομα: <input id="nm" autocomplete="off"></label><label>Τμήμα: <input id="cl" class="cl" autocomplete="off"></label></div>
+ <div class="prog" id="prog" aria-live="polite"></div>
+ <button class="btn" id="pr">🖨️ Εκτύπωση / PDF</button> <button class="btn" id="fs" hidden>⛶ Πλήρης οθόνη</button><div id="note" class="msg" style="margin-top:6px" aria-live="polite"></div>
+</header>
+<section class="theory"><h2>🎅 Πώς παίζω</h2><p>Κάθε δραστηριότητα είναι μια <b>κάρτα</b>. Λύσε την, πάτα <b>Έλεγξε ✔</b> και <b>Επόμενη ▶</b>.</p></section>
+
+<main id="exs" class="wrap"></main>
+<div class="nav"><button class="btn" id="pv">◀ Προηγούμενη</button><span id="pos"></span><button class="btn" id="nx">Επόμενη ▶</button></div><div id="dots"></div>
+<div class="fin" id="fin"></div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const shk=e=>{e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')};
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='el-GR';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const TOTAL=16,doneSet=new Set(),COL=['#2e5fa8','#e4572e','#7a5cc8','#2e9e5b','#e9a100'];
+function upd(){$('#prog').textContent='⭐'.repeat(doneSet.size)+'☆'.repeat(TOTAL-doneSet.size);$('#fin').classList.toggle('on',doneSet.size===TOTAL)}
+upd();
+function ex(n,title,instr,build){
+ const s=el('section','ex');s.id='e'+n;
+ s.innerHTML=`<div class="hd"><div class="num" style="background:${COL[(n-1)%5]}">${n}</div><div class="tt"><h2>${title}</h2>${instr?`<p>${instr}</p>`:''}</div><span class="badge">⭐</span></div><div class="body"></div><div class="ft"><button class="btn chk">Έλεγξε ✔</button><span class="msg"></span></div>`;
+ $('#exs').appendChild(s);
+ const b=$('.body',s),qs=[],msg=$('.msg',s);
+ const fin=()=>{if(doneSet.has(n))return;doneSet.add(n);s.classList.add('done');msg.textContent='🎉 Μπράβο!';upd()};
+
+ build(b,q=>{qs.push(q);b.appendChild(q);q.addEventListener('input',()=>q.classList.remove('ok','bad'));q.addEventListener('click',()=>q.classList.remove('ok','bad'));return q},fin);
+ $('.chk',s).onclick=()=>{let all=true;qs.forEach(q=>{const ok=q.isOk();q.classList.toggle('ok',ok);q.classList.toggle('bad',!ok);if(!ok){all=false;shk(q)}});if(all)fin();else msg.textContent='Κοίτα ξανά τα κόκκινα πλαίσια 🙂'};
+}
+const norm=v=>v.trim().toLowerCase().replace(/[“”"]/g,'');
+function choiceQ(add,text,opts,correct){
+ const q=el('div','q',`<div class="t">${text}</div>`),o=el('div','opts');q.appendChild(o);q.val=null;
+ opts.forEach(x=>{const b=el('button','btn',x);b.onclick=()=>{$$('.btn',o).forEach(z=>z.classList.remove('sel'));b.classList.add('sel');q.val=x};o.appendChild(b)});
+ q.isOk=()=>q.val===correct;return add(q)}
+function fillQ(add,html){ // [[ans|alt]] -> input
+ const q=el('div','q');q.innerHTML='<div class="t">'+html.replace(/\[\[(.+?)\]\]/g,(m,a)=>`<input data-a="${a}" inputmode="${/^\d+$/.test(a)?'numeric':'text'}" autocomplete="off"${/^\d+$/.test(a)?'':' class="w"'}>`)+'</div>';
+ q.isOk=()=>$$('input',q).every(i=>i.dataset.a.split('|').includes(norm(i.value)));return add(q)}
+function cyc(c){c.onclick=()=>{c.v=c.v===''?'0':c.v==='0'?'1':'';c.textContent=c.v}}
+function cellsQ(add,pre,n,pred){ // row/grid of cycle cells
+ const q=el('div','q');if(pre)q.appendChild(el('div','t',pre));
+ const g=el('div','gridw full');g.style.setProperty('--n',8);g.style.gridTemplateColumns='repeat(8,1fr)';
+ for(let i=0;i<8;i++){const c=el('button','cell','');c.v='';cyc(c);g.appendChild(c)}q.appendChild(g);
+ q.isOk=()=>pred($$('.cell',g).map(c=>c.v));return add(q)}
+function digitsRow(s,circ){const g=el('div','gridw full');g.style.setProperty('--n',s.length);g.style.gridTemplateColumns=`repeat(${s.length},1fr)`;[...s].forEach(d=>{const c=el(circ?'div':'div','cdig',d);g.appendChild(c)});return g}
+function paintQ(add,pattern,circ){ // click to blacken cells under/over the digits
+ const q=el('div','q');const rows=pattern;const n=rows[0].length;
+ const g=el('div','gridw full');g.style.setProperty('--n',n);g.style.gridTemplateColumns=`repeat(${n},1fr)`;
+ const cells=[];
+ rows.forEach(r=>[...r].forEach(d=>{if(circ){const w=el('div','cdig',d);g.appendChild(w)}else{}}));
+ if(circ){const g2=el('div','gridw full');g2.style.setProperty('--n',n);g2.style.gridTemplateColumns=`repeat(${n},1fr)`;[...rows[0]].forEach(d=>{const c=el('button','cell circ','');c.d=d;c.onclick=()=>c.classList.toggle('on');cells.push(c);g2.appendChild(c)});q.append(g,g2)}
+ else{rows.forEach(r=>[...r].forEach(d=>{const c=el('button','cell',d);c.d=d;c.onclick=()=>c.classList.toggle('on');cells.push(c);g.appendChild(c)}));g.innerHTML='';cells.forEach(c=>g.appendChild(c));q.appendChild(g)}
+ q.isOk=()=>cells.every(c=>c.classList.contains('on')===(c.d==='1'));q.cells=cells;return add(q)}
+function codeGridQ(add,pattern){ // grey cells => write 0/1
+ const q=el('div','q');const n=pattern[0].length;const g=el('div','gridw');g.style.setProperty('--n',n);g.style.gridTemplateColumns=`repeat(${n},1fr)`;
+ const cells=[];pattern.forEach(r=>[...r].forEach(d=>{const c=el('button','cell'+(d==='1'?' gy':''),'');c.v='';c.d=d;cyc(c);cells.push(c);g.appendChild(c)}));
+ q.appendChild(g);q.isOk=()=>cells.every(c=>c.v===c.d);q.grid=g;return q}
+function sideQ(add,grid,txt){const q=el('div','q');const s=el('div','side');grid.classList.add('full');s.append(grid,el('div','txt',txt));q.appendChild(s);return q}
+
+// ---------- νέες ασκήσεις ----------
+function textQ(add,label,min,ph){const q=el('div','q');q.innerHTML=(label?`<div class="t lbl">${label}</div>`:'')+`<input class="full" placeholder="${ph||'Γράψε εδώ...'}" autocomplete="off">`;q.isOk=()=>$('input',q).value.trim().length>=(min||3);return add(q)}
+function multiQ(add,text,opts,correct){const q=el('div','q',`<div class="t">${text}</div>`),o=el('div','opts');q.appendChild(o);const sel=new Set();
+ opts.forEach(x=>{const b=el('button','btn',x);b.onclick=()=>{b.classList.toggle('sel');b.classList.contains('sel')?sel.add(x):sel.delete(x)};o.appendChild(b)});
+ q.isOk=()=>sel.size===correct.length&&correct.every(c=>sel.has(c));return add(q)}
+// ---------- Β΄ υπολογιστής ----------
+const sigQ=(add,t,c)=>choiceQ(add,t,['👍 Σωστό','👎 Λάθος'],c==='Σ'?'👍 Σωστό':'👎 Λάθος');
+const matchQ=(add,P,big)=>{const q=el('div','q');const m=el('div','mt');const L=el('div','col'),R=el('div','col');m.append(L,R);
+ let sel=null,k=0;const pairs={};
+ P.forEach(([l],i)=>{const bt=el('button','btn'+(big?' big':''),l);bt.dataset.k=i;bt.onclick=()=>{if(bt.cls){delete pairs[i];$$('.btn',R).forEach(z=>{if(z.pc===String(i)){z.className='btn';z.pc=null}});bt.className='btn'+(big?' big':'');bt.cls=null}$$('.sel',L).forEach(z=>z.classList.remove('sel'));bt.classList.add('sel');sel=bt};L.appendChild(bt)});
+ shuffle(P.map((p,i)=>[p[1],i])).forEach(([n,i])=>{const bt=el('button','btn',n);bt.onclick=()=>{if(!sel)return;
+  Object.keys(pairs).forEach(kk=>{if(pairs[kk]===i){const l=$(`[data-k="${kk}"]`,L);l.className='btn'+(big?' big':'');l.cls=null;delete pairs[kk]}});
+  $$('.btn',R).forEach(z=>{if(z.pc===sel.dataset.k){z.className='btn';z.pc=null}});
+  const c='m'+(k++%5);sel.className='btn'+(big?' big ':' ')+c;sel.cls=c;bt.className='btn '+c;bt.pc=sel.dataset.k;pairs[+sel.dataset.k]=i;sel=null};R.appendChild(bt)});
+ q.appendChild(m);q.isOk=()=>P.every((p,i)=>pairs[i]===i);add(q)};
+const strip=v=>v.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+
+
+document.head.appendChild(el('style',null,`.paper{width:100%;background:#fffbea;border:2px solid #e3d08a;border-radius:6px;padding:14px 16px;font-size:1rem;line-height:1.7;color:#4a3b10;white-space:pre-wrap;min-height:150px;box-shadow:2px 3px 0 rgba(0,0,0,.08)}.paper b{color:#b3261e}.gifts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}.gb{font-size:2rem;line-height:1;padding:6px 10px;border:3px solid var(--mintb);border-radius:14px;background:var(--card);cursor:pointer}.gb.on{border-color:var(--ok);background:#e9fbe9;transform:scale(1.08)}.ltxt{font:inherit;font-size:1rem;width:100%;min-height:150px;padding:10px;border-radius:12px;border:2px solid var(--mintb);background:var(--card);color:var(--fg);resize:vertical}.lin{font:inherit;font-size:1.1rem;width:100%;padding:8px 10px;border-radius:12px;border:2px solid var(--mintb);background:var(--card);color:var(--fg)}.lab{flex:1 1 100%}.lin,.ltxt,.paper,.gifts,.lcount{flex:1 1 100%}.lcount{font-size:.85rem;color:var(--mut,#555)}`));
+const sent=v=>strip(v).replace(/[.,;!?·«»"'’]/g,'').replace(/\s+/g,' ').trim();
+document.head.appendChild(el('style',null,`.field{position:relative;width:100%;height:260px;background:linear-gradient(#dff1ff,#fff);border:3px solid var(--mintb);border-radius:16px;overflow:hidden;touch-action:manipulation}
+.gf{position:absolute;font-size:2.3rem;background:none;border:0;padding:0;cursor:pointer;line-height:1;transition:transform .2s,opacity .2s}.gf.got{opacity:.25;transform:scale(.6)}
+.dz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:170px;border:3px dashed var(--mintb);border-radius:16px;background:var(--card);padding:8px;font-size:4.2rem;line-height:1.1}.dz.hot{background:#e9fbe9;border-color:var(--ok)}.dz .pl{font-size:1.9rem;letter-spacing:4px;min-height:2.2rem}
+.tray{display:flex;gap:14px;justify-content:center;width:100%;min-height:58px}.db{font-size:2.6rem;line-height:1;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;padding:2px 6px;border:2px solid var(--mintb);border-radius:14px;background:var(--card)}
+.gh{position:fixed;z-index:60;pointer-events:none;font-size:2.8rem;transform:translate(-50%,-50%);line-height:1}
+.big2{font-size:2.2rem;line-height:1.3;text-align:center;width:100%}`));
+const orderQ=(add,steps,label)=>{const q=el('div','q');q.innerHTML=`<div class="t">${label}</div>`;const pool=el('div','opts'),pick=el('div','t');pick.style.minHeight='2.2em';const rs=el('button','btn','↺ Ξανά');let got=[];
+ const draw=()=>{pick.innerHTML=got.length?got.map((s,i)=>`<div>${i+1}. ${s}</div>`).join(''):'<i>Πάτησε τα βήματα με τη σωστή σειρά.</i>'};
+ shuffle(steps.slice()).forEach(s=>{const b=el('button','btn ob',s);b.onclick=()=>{if(b.disabled)return;b.disabled=true;got.push(s);draw();q.classList.remove('ok','bad')};pool.appendChild(b)});
+ rs.onclick=()=>{got=[];$$('.ob',pool).forEach(b=>b.disabled=false);draw();q.classList.remove('ok','bad')};draw();q.append(pool,pick,rs);
+ q.isOk=()=>got.length===steps.length&&got.every((s,i)=>s===steps[i]);return add(q)};
+
+function clickGiftsQ(add){const q=el('div','q');const f=el('div','field');let left=0;const info=el('div','t','');
+ const pos=[[8,12],[70,10],[38,38],[82,44],[12,62],[58,66],[30,84],[78,82]];
+ pos.forEach(([l,t],i)=>{left++;const b=el('button','gf','🎁');b.style.left=l+'%';b.style.top=t+'%';b.setAttribute('aria-label','Δώρο');b.onclick=()=>{if(b.classList.contains('got'))return;b.classList.add('got');left--;upd();q.classList.remove('ok','bad')};f.appendChild(b)});
+ const upd=()=>{info.textContent=left?'Δώρα που μένουν: '+left:'🎉 Τα μάζεψες όλα!'};upd();q.append(f,info);q.isOk=()=>left===0;return add(q)}
+function treeDropQ(add){const q=el('div','q');const dz=el('div','dz','🎄');const pl=el('div','pl','');dz.appendChild(pl);const tray=el('div','tray');let placed=[];
+ ['🔴','🔵','🟡'].forEach(c=>{const b=el('div','db',c);b.addEventListener('pointerdown',e=>{e.preventDefault();const g=el('div','gh',c);g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';document.body.appendChild(g);b.style.opacity='.3';
+  const mv=ev=>{g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';const r=dz.getBoundingClientRect();dz.classList.toggle('hot',ev.clientX>r.left&&ev.clientX<r.right&&ev.clientY>r.top&&ev.clientY<r.bottom)};
+  const up=ev=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);g.remove();dz.classList.remove('hot');
+   const r=dz.getBoundingClientRect();if(ev.type==='pointerup'&&ev.clientX>r.left&&ev.clientX<r.right&&ev.clientY>r.top&&ev.clientY<r.bottom){placed.push(c);pl.textContent=placed.join(' ');b.remove();q.classList.remove('ok','bad')}else b.style.opacity='1'};
+  window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)});tray.appendChild(b)});
+ q.append(tray,dz);q.isOk=()=>placed.length===3;return add(q)}
+function treeColorQ(add){const R=[['star','<polygon points="100,6 108,28 132,28 113,42 120,65 100,51 80,65 87,42 68,28 92,28"/>'],['t1','<polygon points="100,50 60,110 140,110"/>'],['t2','<polygon points="100,85 45,160 155,160"/>'],['t3','<polygon points="100,125 30,215 170,215"/>'],['trunk','<rect x="86" y="215" width="28" height="35"/>'],['b1','<circle cx="88" cy="100" r="9"/>'],['b2','<circle cx="112" cy="150" r="9"/>'],['b3','<circle cx="75" cy="195" r="9"/>'],['gift','<rect x="150" y="215" width="36" height="35"/>']];
+ const q=el('div','q');let col=PALC[0];const pal=palette(c=>col=c);const box=el('div','pic');
+ box.innerHTML=`<svg viewBox="0 0 200 256" style="width:100%;max-width:240px"><g stroke="#222" stroke-width="3" stroke-linejoin="round">${R.map(([id,s])=>s.replace('/>',` class="rg" data-id="${id}" fill="#eee" style="cursor:pointer"/>`)).join('')}</g></svg>`;
+ const done=new Set();$$('.rg',box).forEach(p=>p.onclick=()=>{p.setAttribute('fill',col);done.add(p.dataset.id);q.classList.remove('ok','bad')});
+ q.append(pal,box);q.isOk=()=>done.size===R.length;return add(q)}
+function memQ(add){const q=el('div','q');const E=['🎄','🎁','⭐','⛄','🔔','🍭'];const g=el('div','mem');let open=[],matched=0,lock=false;
+ shuffle(E.concat(E)).forEach(e=>{const c=el('button','cd','?');c.dataset.e=e;c.onclick=()=>{if(lock||c.classList.contains('up')||c.classList.contains('ok'))return;c.classList.add('up');c.textContent=e;open.push(c);
+  if(open.length===2){const[a,b]=open;open=[];if(a.dataset.e===b.dataset.e){a.classList.add('ok');b.classList.add('ok');matched++;q.classList.remove('ok','bad')}else{lock=true;setTimeout(()=>{[a,b].forEach(x=>{x.classList.remove('up');x.textContent='?'});lock=false},700)}}};g.appendChild(c)});
+ q.append(g);q.isOk=()=>matched===E.length;return add(q)}
+function robot2Q(add){const q=el('div','q');const N=3,start=[2,0],goal=[0,2],rock=[1,1];let prog=[],busy=false,won=false,pos=start.slice();
+ const g=el('div','');g.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:240px;margin:0 auto;width:100%';const cells=[];
+ for(let i=0;i<9;i++){const d=el('div','');d.style.cssText='aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:2.2rem;background:#fff;border:2px solid var(--mintb);border-radius:12px';cells.push(d);g.appendChild(d)}
+ const put=p=>cells.forEach((c,i)=>{const r=i/N|0,cc=i%N;c.textContent=(r===goal[0]&&cc===goal[1])?'🎁':(r===rock[0]&&cc===rock[1])?'⛄':'';if(r===p[0]&&cc===p[1])c.textContent='🧝'});put(pos);
+ const list=el('div','big2','');const msg=el('div','t','');const tools=el('div','tools');const draw=()=>{list.textContent=prog.length?prog.join(' '):'…'};draw();
+ const D={'⬆️':[-1,0],'⬇️':[1,0],'⬅️':[0,-1],'➡️':[0,1]};
+ Object.keys(D).forEach(k=>{const b=el('button','btn',k);b.onclick=()=>{if(busy||prog.length>=10)return;prog.push(k);draw();msg.textContent='';q.classList.remove('ok','bad')};tools.appendChild(b)});
+ const run=el('button','btn run','▶ Τρέξε'),clr=el('button','btn','🗑️ Καθαρισμός');
+ clr.onclick=()=>{if(busy)return;prog=[];pos=start.slice();put(pos);draw();msg.textContent='';won=false};
+ run.onclick=async()=>{if(busy)return;busy=true;pos=start.slice();put(pos);won=false;msg.textContent='';
+  for(const k of prog){await new Promise(r=>setTimeout(r,350));const n=[pos[0]+D[k][0],pos[1]+D[k][1]];
+   if(n[0]<0||n[1]<0||n[0]>=N||n[1]>=N){msg.textContent='🚧 Βγήκε έξω! Δοκίμασε ξανά.';busy=false;return}
+   if(n[0]===rock[0]&&n[1]===rock[1]){pos=n;put(pos);msg.textContent='⛄ Χτύπησε τον χιονάνθρωπο! Δοκίμασε ξανά.';busy=false;return}
+   pos=n;put(pos)}
+  if(pos[0]===goal[0]&&pos[1]===goal[1]){won=true;msg.textContent='🎉 Το ξωτικό πήρε το δώρο!'}else msg.textContent='Δεν έφτασε στο δώρο. Δοκίμασε ξανά.';busy=false};
+ tools.append(run,clr);q.append(g,list,tools,msg);q.isOk=()=>won;return add(q)}
+function letterQ1(add){const q=el('div','q');const nm=el('input','lin');nm.placeholder='Γράψε το όνομά σου';nm.maxLength=20;nm.autocomplete='off';
+ const gl=el('div','t lab','🎁 Διάλεξε μέχρι 3 δώρα:');const gs=el('div','gifts');const sel=new Set();const paper=el('div','paper');
+ const G=['🚗 ένα αυτοκινητάκι','🧸 ένα αρκουδάκι','📚 βιβλία','⚽ μια μπάλα','🎨 χρώματα','🧩 παζλ','🚲 ένα ποδήλατο','🎮 ένα παιχνίδι'];
+ const draw=()=>{const n=nm.value.trim()||'…';const g=[...sel].map(i=>G[i].slice(G[i].indexOf(' ')+1)).join(', ')||'…';paper.innerHTML='<b>Αγαπητέ Άγιε Βασίλη,</b>\nΜε λένε '+n.replace(/</g,'&lt;')+'.\nΦέτος ήμουν καλό παιδί.\nΘα ήθελα για δώρο: '+g+'.\nΣε ευχαριστώ πολύ!\n<b>'+n.replace(/</g,'&lt;')+'</b>'};
+ G.forEach((t,i)=>{const b=el('button','gb',t.split(' ')[0]);b.type='button';b.setAttribute('aria-label',t);b.onclick=()=>{if(sel.has(i))sel.delete(i);else if(sel.size<3)sel.add(i);b.classList.toggle('on',sel.has(i));draw();q.classList.remove('ok','bad')};gs.appendChild(b)});
+ nm.oninput=()=>{draw();q.classList.remove('ok','bad')};draw();
+ q.append(el('div','t lab','✍️ Το όνομά μου:'),nm,gl,gs,paper);q.isOk=()=>nm.value.trim().length>=2&&sel.size>=1;return add(q)}
+const PALC=['#d62828','#1565c0','#2e9e5b','#f2b300','#ff7a00','#8e44ad','#8b5a2b','#222222','#ffffff'];
+const palette=(onPick)=>{const t=el('div','tools');let cur=PALC[0];PALC.forEach((c,i)=>{const s=el('button','sw'+(i?'':' on'));s.style.background=c;s.setAttribute('aria-label','Χρώμα');s.onclick=()=>{cur=c;$$('.sw',t).forEach(z=>z.classList.remove('on'));s.classList.add('on');onPick&&onPick(c)};t.appendChild(s)});t.get=()=>cur;return t};
+function typeQ(add,rows,opt){opt=opt||{};const q=el('div','q');const box=el('div','typ');const ins=[];
+ rows.forEach(([p,a])=>{const r=el('div','trow');r.appendChild(el('div','tp',p));const i=el('input','tin');i.autocomplete='off';i.setAttribute('autocapitalize','off');i.spellcheck=false;i.placeholder=opt.ph||'γράψε εδώ';i.dataset.a=a;r.appendChild(i);box.appendChild(r);ins.push(i)});
+ q.appendChild(box);q.isOk=()=>ins.every(i=>{const v=i.value;if(opt.sentence)return sent(v)===sent(i.dataset.a);if(opt.upper&&v.trim()!==v.trim().toUpperCase())return false;return strip(v)===strip(i.dataset.a)});return add(q)}
+function drawQ(add,w,h){const q=el('div','q');const cv=el('canvas','cv');cv.width=640;cv.height=480;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,640,480);
+ const tools=el('div','tools');let col=PALC[0],size=6,erase=false,drew=false;
+ const th=el('button','btn','✏️ Λεπτό'),tk=el('button','btn','🖌️ Χοντρό'),er=el('button','btn','🧽 Γόμα'),cl=el('button','btn','🗑️ Καθαρισμός');
+ PALC.slice(0,8).forEach((c,i)=>{const s=el('button','sw'+(i?'':' on'));s.style.background=c;s.setAttribute('aria-label','Χρώμα');s.onclick=()=>{col=c;erase=false;$$('.sw',tools).forEach(z=>z.classList.remove('on'));s.classList.add('on');er.classList.remove('sel')};tools.appendChild(s)});
+ th.onclick=()=>{size=5;th.classList.add('sel');tk.classList.remove('sel')};tk.onclick=()=>{size=16;tk.classList.add('sel');th.classList.remove('sel')};th.classList.add('sel');
+ er.onclick=()=>{erase=!erase;er.classList.toggle('sel',erase);if(erase)$$('.sw',tools).forEach(z=>z.classList.remove('on'))};
+ cl.onclick=()=>{x.fillStyle='#fff';x.fillRect(0,0,640,480);drew=false};tools.append(th,tk,er,cl);
+ let down=false,lx=0,ly=0;const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*640/r.width,(e.clientY-r.top)*480/r.height]};
+ cv.addEventListener('pointerdown',e=>{down=true;[lx,ly]=pos(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}x.fillStyle=erase?'#fff':col;const w=erase?(size>10?110:60):size;x.beginPath();x.arc(lx,ly,w/2,0,7);x.fill();if(!erase)drew=true});
+ cv.addEventListener('pointermove',e=>{if(!down)return;const[px,py]=pos(e);x.strokeStyle=erase?'#fff':col;x.lineWidth=erase?(size>10?110:60):size;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(lx,ly);x.lineTo(px,py);x.stroke();lx=px;ly=py;if(!erase)drew=true});
+ ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>down=false));
+ q.append(tools,cv);q.isOk=()=>drew;return add(q)}
+
+function wsQ(add,N,W){const q=el('div','q');const wl=el('div','wl');const g=el('div','ws');g.style.gridTemplateColumns=`repeat(${N},1fr)`;g.style.maxWidth=Math.min(N*44,420)+'px';
+ const G=Array.from({length:N},()=>Array(N).fill(''));
+ W.forEach(w=>{for(let t=0;t<500;t++){const d=Math.random()<.5?[0,1]:[1,0],r=Math.random()*(N-(d[0]?w.length:0))|0,c=Math.random()*(N-(d[1]?w.length:0))|0;let ok=1;for(let i=0;i<w.length;i++){const v=G[r+d[0]*i][c+d[1]*i];if(v&&v!==w[i])ok=0}if(ok){for(let i=0;i<w.length;i++)G[r+d[0]*i][c+d[1]*i]=w[i];break}}});
+ const pool='ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΩ';G.forEach(r=>r.forEach((_,j)=>{if(!r[j])r[j]=pool[Math.random()*pool.length|0]}));
+ const found=new Set();let st=null,fc=0;W.forEach(w=>wl.appendChild(el('span','',w)));const cells=[];
+ G.forEach((r,i)=>r.forEach((ch,j)=>{const c=el('button','cell',ch);c.r=i;c.c=j;c.onclick=()=>{
+  if(!st){st=c;c.classList.add('st');return}
+  st.classList.remove('st');const a=st,e=c;st=null;if(a.r!==e.r&&a.c!==e.c){shk(g);return}
+  const dr=Math.sign(e.r-a.r),dc=Math.sign(e.c-a.c),n=Math.max(Math.abs(e.r-a.r),Math.abs(e.c-a.c))+1,path=[];
+  for(let k=0;k<n;k++)path.push(cells[(a.r+dr*k)*N+a.c+dc*k]);
+  const s=path.map(x=>x.textContent).join(''),rs=[...s].reverse().join(''),w=W.find(x=>x===s||x===rs);
+  if(w&&!found.has(w)){found.add(w);const cl='f'+(fc++%8);path.forEach(x=>x.classList.add(cl));[...wl.children].find(x=>x.textContent===w).classList.add('ok');if(found.size===W.length)q.classList.add('ok')}else shk(g)};
+  cells.push(c);g.appendChild(c)}));
+ q.append(wl,g);q.isOk=()=>found.size===W.length;return add(q)}
+
+// ---- 15 δραστηριότητες ----
+ex(1,'Ποιο είναι;','Βοήθησε τον Άγιο Βασίλη 🎅. Πάτα το σωστό εικονίδιο.',(b,add)=>{
+ choiceQ(add,'🎅 θέλει να <b>γράψει</b> ένα γράμμα. Πάτα το πληκτρολόγιο:',['🖥️','⌨️','🖱️'],'⌨️');
+ choiceQ(add,'🎅 θέλει να <b>πατήσει κλικ</b>. Πάτα το ποντίκι:',['🖱️','🎧','🖨️'],'🖱️');
+ choiceQ(add,'🎅 θέλει να <b>δει</b> το γράμμα. Πάτα την οθόνη:',['⌨️','🖥️','🖱️'],'🖥️')});
+ex(2,'Μάζεψε τα δώρα','Πάτα με το ποντίκι (κλικ) πάνω σε κάθε δώρο 🎁.',(b,add)=>{clickGiftsQ(add)});
+ex(3,'Στόλισε το δέντρο','Πιάσε κάθε μπάλα, σύρε την πάνω στο δέντρο 🎄 και άφησέ την.',(b,add)=>{treeDropQ(add)});
+ex(4,'Χρωμάτισε το δέντρο','Διάλεξε χρώμα και πάτα πάνω σε κάθε μέρος του δέντρου.',(b,add)=>{treeColorQ(add)});
+ex(5,'Γράφω Χριστουγεννιάτικες λέξεις','Αντίγραψε κάθε λέξη με το πληκτρολόγιο.',(b,add)=>{
+ typeQ(add,[['🎄 ΔΕΝΤΡΟ','ΔΕΝΤΡΟ'],['🎁 ΔΩΡΟ','ΔΩΡΟ'],['⭐ ΑΣΤΕΡΙ','ΑΣΤΕΡΙ'],['❄️ ΧΙΟΝΙ','ΧΙΟΝΙ']],{ph:'γράψε εδώ'})});
+ex(6,'Συνέχισε το μοτίβο','Τι έρχεται μετά; Ο υπολογιστής αγαπά τα μοτίβα.',(b,add)=>{
+ choiceQ(add,'🎄 🎁 🎄 🎁 🎄 <b>;</b>',['🎁','🎄','⭐'],'🎁');
+ choiceQ(add,'⭐ ⭐ 🔔 ⭐ ⭐ 🔔 ⭐ ⭐ <b>;</b>',['⭐','🔔','🎄'],'🔔');
+ choiceQ(add,'🔴 🔵 🔴 🔵 🔴 <b>;</b>',['🔴','🔵','🟡'],'🔵')});
+ex(7,'Μετράω και γράφω αριθμό','Μέτρα και γράψε τον αριθμό με το πληκτρολόγιο.',(b,add)=>{
+ fillQ(add,'⭐⭐⭐ Πόσα αστέρια; [[3]]');
+ fillQ(add,'🎁🎁🎁🎁🎁 Πόσα δώρα; [[5]]');
+ fillQ(add,'🎄🎄 Πόσα δέντρα; [[2]]')});
+ex(8,'Βρες τα ζευγάρια','Πάτα δύο κάρτες. Αν είναι ίδιες, μένουν ανοιχτές!',(b,add)=>{memQ(add)});
+ex(9,'Βάλε σε σειρά','Πάτα τα βήματα με τη σωστή σειρά. Αυτό λέγεται <b>αλγόριθμος</b>.',(b,add)=>{
+ orderQ(add,['🎄 Βάζω το δέντρο','🔴 Βάζω τις μπάλες','⭐ Βάζω το αστέρι'],'Πώς στολίζω το δέντρο;')});
+ex(10,'Πρόγραμμα για το ξωτικό','Βάλε βέλη για να πάει το ξωτικό 🧝 στο δώρο 🎁. Πρόσεξε τον χιονάνθρωπο ⛄! Πάτα ▶ Τρέξε.',(b,add)=>{robot2Q(add)});
+ex(11,'Ζωγραφίζω έναν χιονάνθρωπο','Ζωγράφισε έναν χιονάνθρωπο ⛄. Άλλαξε χρώμα και πάχος· η γόμα 🧽 σβήνει.',(b,add)=>{drawQ(add)});
+ex(12,'Σωστό ή Λάθος;','Πάτα 👍 ή 👎.',(b,add)=>{
+ sigQ(add,'⌨️ Με το πληκτρολόγιο γράφω γράμματα.','Σ');
+ sigQ(add,'🖱️ Με το ποντίκι ακούω μουσική.','Λ');
+ sigQ(add,'🖥️ Ο υπολογιστής δουλεύει με ρεύμα.','Σ');
+ sigQ(add,'👀 Κοιτάζω την οθόνη όλη μέρα χωρίς διάλειμμα.','Λ')});
+ex(13,'Ένωσε','Ένωσε κάθε εικονίδιο με αυτό που κάνει.',(b,add)=>{
+ matchQ(add,[['⌨️','Γράφω'],['🖱️','Πατάω κλικ'],['🖥️','Βλέπω'],['🎧','Ακούω']],true)});
+ex(14,'Κρυπτόλεξο','Βρες τις 3 λέξεις (→ ↓). Πάτησε το πρώτο και μετά το τελευταίο γράμμα κάθε λέξης.',(b,add)=>{wsQ(add,7,['ΔΩΡΟ','ΧΙΟΝΙ','ΑΣΤΕΡΙ'])});
+ex(15,'Η κάρτα μου','Γράψε το όνομά σου και μετά ευχήσου με ΚΕΦΑΛΑΙΑ.',(b,add)=>{
+ textQ(add,'✍️ Το όνομά μου είναι:',2,'γράψε το όνομά σου');
+ typeQ(add,[['🎅 Γράψε:','ΚΑΛΑ ΧΡΙΣΤΟΥΓΕΝΝΑ']],{upper:1,sentence:1,ph:'ΓΡΑΨΕ ΕΔΩ'})});
+ex(16,'Γράμμα στον Άγιο Βασίλη','Γράψε το όνομά σου και διάλεξε τα δώρα που θέλεις. Το γράμμα γράφεται μόνο του!',(b,add)=>{letterQ1(add)});
+const TH={16:'Στο γράμμα βάζουμε το όνομά μας, αλλά <b>όχι</b> διεύθυνση ή τηλέφωνο.',1:'Το <b>πληκτρολόγιο</b> γράφει, το <b>ποντίκι</b> δείχνει και η <b>οθόνη</b> μας δείχνει τι γίνεται.',2:'Το <b>κλικ</b> είναι ένα πάτημα στο ποντίκι.',3:'Το «σύρω και αφήνω» το κάνουμε με το ποντίκι ή με το δάχτυλο.',5:'Πάτα <b>Shift</b> για κεφαλαία ή κοίτα αν είναι πατημένο το <b>Caps Lock</b>.',9:'Ο υπολογιστής κάνει ό,τι του πούμε, αρκεί να είναι με τη σωστή σειρά.',10:'Το ξωτικό κάνει ακριβώς ό,τι του λες, ένα βήμα τη φορά.',14:'Οι λέξεις κρύβονται <b>οριζόντια</b> (→) ή <b>κάθετα</b> (↓).'};
+Object.entries(TH).forEach(([n,h])=>{const c=document.getElementById('e'+n);if(!c)return;c.querySelector('.hd').insertAdjacentElement('afterend',el('div','exth','💡 <b>Συμβουλή:</b> '+h))});
+
+// ---- κάρτες ----
+const cards=$$('.ex');let cur=0;
+const pos=$('#pos'),pv=$('#pv'),nx=$('#nx');
+function show(i){cur=Math.max(0,Math.min(cards.length-1,i));cards.forEach((c,k)=>c.classList.toggle('cur',k===cur));pos.textContent='Άσκηση '+(cur+1)+' από '+cards.length;pv.disabled=cur===0;nx.textContent=cur===cards.length-1?'Τέλος 🏁':'Επόμενη ▶';
+ $('#dots').innerHTML=cards.map((c,k)=>`<i class="${k===cur?'on':''}${doneSet.has(k+1)?' dn':''}" data-k="${k}"></i>`).join('');$$('#dots i').forEach(d=>d.onclick=()=>show(+d.dataset.k));
+ try{cards[cur].scrollIntoView({block:'nearest'})}catch(e){}}
+pv.onclick=()=>show(cur-1);nx.onclick=()=>{if(cur===cards.length-1){$('#fin').scrollIntoView({behavior:'smooth'})}else show(cur+1)};
+$('#exs').addEventListener('click',()=>setTimeout(()=>show(cur),50));
+show(0);
+
+$$('.say').forEach(x=>x.remove());
+const note=t=>{const n=document.getElementById('note');n.textContent=t;clearTimeout(note.t);note.t=setTimeout(()=>n.textContent='',9000)};
+document.getElementById('pr').onclick=()=>{try{window.print()}catch(_){}note('Αν δεν άνοιξε το παράθυρο εκτύπωσης, άνοιξε το φύλλο απευθείας από τη διεύθυνσή του (όχι μέσα από άλλη σελίδα) και πάτησε Ctrl+P.')};
+const _u=upd;upd=function(){_u();const f=$('#fin');if(doneSet.size===TOTAL){const n=($('#nm').value.trim()||'..................').replace(/</g,'');f.innerHTML=`<div class="dip">🏅<b>Δίπλωμα Μικρού Χριστουγεννιάτικου Πληροφορικάριου</b>Απονέμεται στον/στην <b>${n}</b> που γνωρίζει καλά τον υπολογιστή του!<br>💻 🖱️ ⌨️ 🖥️</div>`}};upd();
+
+(function(){const b=document.getElementById('fs'),d=document.documentElement;if(!(d.requestFullscreen||d.webkitRequestFullscreen))return;b.hidden=false;
+ const isF=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ b.onclick=()=>{try{if(isF()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const p=(d.requestFullscreen||d.webkitRequestFullscreen).call(d);if(p&&p.catch)p.catch(()=>note("Η πλήρης οθόνη δεν επιτρέπεται μέσα σε αυτή τη σελίδα. Άνοιξε το φύλλο απευθείας από τη διεύθυνσή του."))}}catch(e){note("Η πλήρης οθόνη δεν είναι διαθέσιμη εδώ.")}};
+ const u=()=>{b.textContent=isF()?'✖ Έξοδος από πλήρη οθόνη':'⛶ Πλήρης οθόνη'};document.addEventListener('fullscreenchange',u);document.addEventListener('webkitfullscreenchange',u)})();
+</script>
+
+</body></html>

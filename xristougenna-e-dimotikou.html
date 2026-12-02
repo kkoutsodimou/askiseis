@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>24 Χριστουγεννιάτικες Ασκήσεις Πληροφορικής – Ε΄ Δημοτικού</title>
+<title>30 Χριστουγεννιάτικες Ασκήσεις Πληροφορικής – Ε΄ Δημοτικού</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Noto+Sans:wght@400;600;700&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -18,7 +18,7 @@ header p{margin:0 auto;max-width:640px;font-size:17px;color:#e6f1ff}
 .bar b{font-family:'Comfortaa',sans-serif;color:#c0392b;white-space:nowrap}
 .track{flex:1;height:14px;background:#e3e9ef;border-radius:8px;overflow:hidden}
 .fill{height:100%;width:0;background:repeating-linear-gradient(45deg,#c0392b 0 12px,#fff 12px 24px);transition:width .4s}
-main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 14px 120px;display:grid;gap:18px}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 14px 110px;display:grid;gap:18px}
 .card{background:#fffdf6;border:4px solid #2e7d46;border-radius:18px;padding:18px 18px 16px;box-shadow:0 6px 18px rgba(0,0,0,.28);position:relative}
 .card.ok{border-color:#e2a900;background:#fffbe8}
 .num{position:absolute;top:-16px;left:14px;background:#c0392b;color:#fff;font-family:'Comfortaa',sans-serif;font-weight:700;border-radius:20px;padding:3px 14px;border:3px solid #fff}
@@ -50,7 +50,7 @@ button.ghost{background:transparent;color:#1f6fb2;border:0;text-decoration:under
 .fb{font-weight:700;font-size:16px}
 .fb.good{color:#1b7a3a}.fb.bad{color:#b3261e}
 .fb.hint{font-weight:400;color:#444}
-#done{display:none;text-align:center;background:#fff;border:5px solid #e2a900;border-radius:22px;padding:24px;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+#done{text-align:center;background:#fff;border:5px solid #e2a900;border-radius:22px;padding:24px;box-shadow:0 6px 24px rgba(0,0,0,.4)}
 #done h2{font-family:'Comfortaa',sans-serif;color:#c0392b;margin:0 0 8px;font-size:28px}
 footer{position:relative;z-index:1;text-align:center;color:#0b1b3f;padding-bottom:100px;font-size:14px}
 @media(prefers-reduced-motion:reduce){#snow{display:none}}
@@ -65,16 +65,21 @@ footer{position:relative;z-index:1;text-align:center;color:#0b1b3f;padding-botto
 #prev{width:100%;min-height:200px;font-family:'Noto Sans',sans-serif;background:#fff;border:2px dashed #b9c7d6;border-radius:12px;padding:12px;font-size:16px}
 @media print{body{background:#fff}#snow,.hills,header,.bar,main#main,#done,footer,.acts,.small,.letter label,.letter .two,.letter p{display:none!important}.letter{border:0;box-shadow:none;background:#fff}.letter h2{display:block}#prev{border:0;font-size:20px;min-height:0;height:70vh}}
 @media(max-width:480px){.letter .two{grid-template-columns:1fr}}
+.pg{display:none!important}.pg.cur{display:block!important}
+.nav{position:fixed;left:0;right:0;bottom:14px;z-index:6;display:flex;justify-content:center;align-items:center;gap:10px;padding:0 10px}
+.nav .lab{background:#fff;border:3px solid #2e7d46;border-radius:24px;padding:8px 14px;font:700 15px 'Comfortaa',sans-serif;color:#1d2b3a;min-width:120px;text-align:center}
+.nav button{background:#c0392b;color:#fff;border:0;border-radius:26px;padding:12px 22px;font:700 17px 'Comfortaa',sans-serif;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.nav button:disabled{opacity:.4;cursor:default}
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <svg class="hills" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 Q200 10 400 45 T800 40 T1200 35 V90 H0Z" fill="#f4faff"/><path d="M0 70 Q250 40 500 68 T1000 62 T1200 66 V90 H0Z" fill="#e1eef9"/></svg>
 <header>
-<h1>🎄 24 Χριστουγεννιάτικες Ασκήσεις Πληροφορικής 🎅</h1>
+<h1>🎄 30 Χριστουγεννιάτικες Ασκήσεις Πληροφορικής 🎅</h1>
 <p>Ε΄ Δημοτικού · Λύσε τις ασκήσεις, πάτα «Έλεγχος», μάζεψε όλα τα αστεράκια ⭐ και στο τέλος γράψε το γράμμα σου στον Άγιο Βασίλη!</p>
 </header>
-<div class="bar" role="status"><b id="score">⭐ 0 / 24</b><div class="track"><div class="fill" id="fill"></div></div></div>
+<div class="bar" role="status"><b id="score">⭐ 0 / 30</b><div class="track"><div class="fill" id="fill"></div></div></div>
 <main id="main"></main>
 <main><section class="letter" id="letter"><h2>🎅 Γράμμα στον Άγιο Βασίλη</h2>
 <p style="margin:0">Συμπλήρωσε τα πεδία. Το γράμμα γράφεται μόνο του παρακάτω!</p>
@@ -85,7 +90,8 @@ footer{position:relative;z-index:1;text-align:center;color:#0b1b3f;padding-botto
 <label for="prev">Το γράμμα σου (μπορείς να το διορθώσεις κι εδώ)</label><textarea id="prev"></textarea>
 <div class="acts"><button class="chk" type="button" id="pr">🖨 Εκτύπωση γράμματος</button><span class="fb" id="cpm" role="status"></span></div>
 <p class="small">Όταν τελειώσεις, πάτα «Εκτύπωση» ή δείξε το γράμμα στον δάσκαλο/τη δασκάλα για να το τυπώσετε μαζί. Δεν χρειάζεται email!</p></section></main>
-<main><div id="done"><h2>🎉 Μπράβο! 🎉</h2><p id="donemsg" style="font-size:18px;margin:0 0 6px"></p><p style="margin:0">Ο Άγιος Βασίλης σου στέλνει ένα εικονικό δώρο: 🎁</p></div></main>
+<main><div id="done"><h2>🎉 Τέλος! 🎉</h2><p id="donemsg" style="font-size:18px;margin:0 0 6px"></p><p style="margin:0 0 10px">Ο Άγιος Βασίλης σου στέλνει ένα εικονικό δώρο: 🎁</p><button class="chk" type="button" id="gofirst" hidden>Πήγαινε στην πρώτη άσκηση που έμεινε</button></div></main>
+<div class="nav" id="nav"><button type="button" id="prv">◀ Πίσω</button><span class="lab" id="lab" role="status"></span><button type="button" id="nxt">Επόμενο ▶</button></div>
 <footer>Καλά Χριστούγεννα! 🎁 Δεν χρειάζεται email ή λογαριασμός.</footer>
 <script>
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,'').replace(/[.,;]/g,'');
@@ -110,6 +116,12 @@ const E=[
 {t:'Email',q:'Ποιο σύμβολο υπάρχει πάντα σε μια διεύθυνση email, όπως agios.vasilis@pole.gr ;  (γράψε το σύμβολο)',k:'text',a:['@'],h:'Διαβάζεται «παπάκι» ή «at».'},
 {t:'Μονάδες μνήμης',q:'Βάλε τις μονάδες από τη ΜΙΚΡΟΤΕΡΗ στη ΜΕΓΑΛΥΤΕΡΗ, για να χωρέσουν όλες οι φωτογραφίες των διακοπών.',k:'order',items:['Byte','Kilobyte (KB)','Megabyte (MB)','Gigabyte (GB)'],h:'Byte → KB → MB → GB.'},
 {t:'Επεξεργασία κειμένου',q:'Γράφεις το γράμμα στον Άγιο Βασίλη στο Word. Θέλεις να κάνεις έντονα (bold) τα γράμματα της λέξης «Χρόνια πολλά». Ποια συντόμευση χρησιμοποιείς μετά την επιλογή της;',k:'mc',ch:['Ctrl + B','Ctrl + I','Ctrl + U','Ctrl + P'],a:0,h:'B από το Bold.'},
+{t:'Είσοδος ή Έξοδος;',q:'Οι συσκευές εισόδου στέλνουν πληροφορίες ΣΤΟΝ υπολογιστή, οι συσκευές εξόδου παίρνουν πληροφορίες ΑΠΟ τον υπολογιστή. Διάλεξε για καθεμία.',k:'match',ch:['Είσοδος','Έξοδος'],items:[['Πληκτρολόγιο',0],['Εκτυπωτής',1],['Μικρόφωνο',0],['Ηχεία',1],['Οθόνη',1]],h:'Εισάγεις (πληκτρολόγιο, μικρόφωνο) ή παίρνεις αποτέλεσμα (οθόνη, εκτυπωτής, ηχεία).'},
+{t:'Πρόγραμμα περιήγησης',q:'Θέλεις να βρεις στο διαδίκτυο πώς φτιάχνεται ένα χριστουγεννιάτικο στολίδι. Ποιο από αυτά είναι πρόγραμμα περιήγησης;',k:'mc',ch:['Google Chrome','Microsoft Word','Paint','Scratch'],a:0,h:'Με το πρόγραμμα περιήγησης ανοίγεις ιστοσελίδες (Chrome, Edge, Firefox).'},
+{t:'Δυαδικό σύστημα',q:'Ποιος αριθμός είναι το 110 στο δυαδικό; Οι θέσεις από δεξιά αξίζουν 1, 2, 4.',k:'text',a:['6','έξι','εξι'],h:'4 + 2 + 0.'},
+{t:'Scratch – Γεγονότα',q:'Θέλεις ο Άγιος Βασίλης να ξεκινά να κινείται όταν πατάς την πράσινη σημαία. Ποιο μπλοκ βάζεις στην αρχή του προγράμματος;',k:'mc',ch:['«όταν πατηθεί η πράσινη σημαία»','«περίμενε 1 δευτερόλεπτο»','«στρίψε 15 μοίρες»','«πες Χο Χο Χο»'],a:0,h:'Τα προγράμματα ξεκινούν με ένα μπλοκ-γεγονός.'},
+{t:'Scratch – Επανάληψη',q:'Το ξωτικό έχει τον κώδικα «επανάλαβε για πάντα: κούνα τα χέρια». Τι θα κάνει;',k:'mc',ch:['Θα κουνήσει τα χέρια μία φορά','Θα κουνάει τα χέρια συνέχεια, μέχρι να σταματήσουμε το πρόγραμμα','Δεν θα κουνήσει καθόλου','Θα κουνήσει τα χέρια 10 φορές'],a:1,h:'«Για πάντα» σημαίνει χωρίς τέλος.'},
+{t:'Τύποι αρχείων',q:'Αντιστοίχισε κάθε αρχείο με το είδος του.',k:'match',ch:['Εικόνα','Ήχος','Κείμενο'],items:[['dentro.png',0],['jingle.mp3',1],['gramma.docx',2],['xionia.jpg',0]],h:'.png/.jpg = εικόνα, .mp3 = ήχος, .docx = κείμενο.'},
 {t:'Αλγόριθμοι – Μονοπάτι',q:'Το ξωτικό ξεκινά από τη στήλη 1, γραμμή 1 (πάνω αριστερά). Εκτελεί τον αλγόριθμο. Σε ποιο τετράγωνο καταλήγει;',code:'2 βήματα δεξιά\n1 βήμα κάτω\n1 βήμα αριστερά',k:'mc',ch:['Στήλη 3, γραμμή 2','Στήλη 2, γραμμή 2','Στήλη 2, γραμμή 3','Στήλη 3, γραμμή 1'],a:1,h:'Ξεκίνα από (1,1): δεξιά ×2 → στήλη 3, κάτω → γραμμή 2, αριστερά → στήλη 2.'},
 {t:'Αλγόριθμοι – Συνθήκη',q:'Τι θα πει το ξωτικό όταν δώρα = 8;',code:'αν δώρα > 5 τότε\n   πες «Πολλά δώρα!»\nαλλιώς\n   πες «Λίγα δώρα»',k:'mc',ch:['Πολλά δώρα!','Λίγα δώρα','Και τα δύο','Τίποτα'],a:0,h:'Το 8 είναι μεγαλύτερο από το 5.'},
 {t:'Αλγόριθμοι – Σειρά',q:'Βάλε σε σωστή σειρά τον αλγόριθμο για να στείλεις το γράμμα σου στον Άγιο Βασίλη.',k:'order',items:['Γράφω το γράμμα','Διπλώνω το γράμμα','Το βάζω στον φάκελο','Γράφω τη διεύθυνση «Βόρειος Πόλος»','Το ρίχνω στο γραμματοκιβώτιο'],h:'Πρώτα γράφεις, στο τέλος το ταχυδρομείς.'},
@@ -136,8 +148,8 @@ E.forEach((x,i)=>{
   else{tries++;fb.className='fb bad';fb.innerHTML='✘ Δοκίμασε ξανά. <span class="hint" style="font-weight:400;color:#444"></span>';fb.querySelector('span').textContent='Υπόδειξη: '+x.h;if(tries>=2)sh.hidden=false}};
  sh.onclick=()=>{show();fb.className='fb hint';fb.textContent='Η λύση φαίνεται παραπάνω. Πάτα «Έλεγχος» για να συνεχίσεις.';sh.hidden=true};
  main.appendChild(c)});
-function upd(){const n=solved.size;document.getElementById('score').textContent='⭐ '+n+' / '+E.length;document.getElementById('fill').style.width=(n*100/E.length)+'%';
- if(n===E.length){const d=document.getElementById('done');d.style.display='block';document.getElementById('donemsg').textContent='Έλυσες και τις '+E.length+' ασκήσεις! Είσαι πραγματικό ξωτικό της Πληροφορικής!';d.scrollIntoView({behavior:'smooth',block:'center'})}}
+function upd(){const n=solved.size;document.getElementById('score').textContent='⭐ '+n+' / '+E.length;document.getElementById('fill').style.width=(n*100/E.length)+'%';}
+
 
 (function(){const g=i=>document.getElementById(i);let manual=false;
  const build=()=>{const n=g('ln').value.trim()||'……',c=g('lc').value.trim(),a=g('l1').value.trim(),b=g('l2').value.trim(),w=g('l3').value.trim();
@@ -145,6 +157,18 @@ function upd(){const n=solved.size;document.getElementById('score').textContent=
  const upd=()=>{if(!manual)g('prev').value=build()};
  ['ln','lc','l1','l2','l3'].forEach(i=>g(i).addEventListener('input',()=>{manual=false;upd()}));g('prev').addEventListener('input',()=>{manual=true});upd();
  g('pr').onclick=()=>{const m=g('cpm');try{window.print();m.textContent=''}catch(e){m.className='fb hint';m.textContent='Δείξε το γράμμα στον δάσκαλο/τη δασκάλα.'}}})();
+
+(function(){const items=[...main.children],L=document.getElementById('letter'),D=document.getElementById('done');
+ items.push(L,D);main.append(L,D);items.forEach(e=>e.classList.add('pg'));let cur=0;
+ const lab=document.getElementById('lab'),pv=document.getElementById('prv'),nx=document.getElementById('nxt'),N=E.length;
+ function show(i){cur=Math.max(0,Math.min(items.length-1,i));items.forEach((e,k)=>e.classList.toggle('cur',k===cur));
+  lab.textContent=cur<N?'Άσκηση '+(cur+1)+' / '+N:(cur===N?'🎅 Γράμμα':'🎉 Τέλος');
+  pv.disabled=cur===0;nx.disabled=cur===items.length-1;
+  if(cur===items.length-1){const un=E.findIndex((_,k)=>!solved.has(k));document.getElementById('donemsg').textContent=solved.size===N?'Έλυσες και τις '+N+' ασκήσεις! Είσαι πραγματικό ξωτικό της Πληροφορικής!':'Έλυσες σωστά '+solved.size+' από '+N+' ασκήσεις.';const g=document.getElementById('gofirst');g.hidden=un<0;g.onclick=()=>show(un)}
+  scrollTo({top:0,behavior:'smooth'})}
+ pv.onclick=()=>show(cur-1);nx.onclick=()=>show(cur+1);
+ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+ show(0)})();
 // χιόνι
 (function(){const cv=document.getElementById('snow');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const x=cv.getContext('2d');let W,H,f=[];
  function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;f=Array.from({length:Math.round(W/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.4+Math.random()*1.2,d:Math.random()*6}))}

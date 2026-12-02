@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 Χριστουγεννιάτικες Ασκήσεις Πληροφορικής – Ε΄ Δημοτικού</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Noto+Sans:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans',system-ui,sans-serif;color:#1d2b3a;background:linear-gradient(180deg,#0b1b3f 0%,#173a6b 45%,#2a5d8f 75%,#cfe6f5 100%);background-attachment:fixed;min-height:100vh}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hills{position:fixed;left:0;right:0;bottom:0;height:90px;z-index:0;pointer-events:none}
+header{position:relative;z-index:1;text-align:center;color:#fff;padding:28px 16px 8px}
+h1{font-family:'Comfortaa',sans-serif;font-size:clamp(26px,5vw,44px);margin:0 0 6px;text-shadow:0 3px 8px rgba(0,0,0,.4)}
+header p{margin:0 auto;max-width:640px;font-size:17px;color:#e6f1ff}
+.bar{position:sticky;top:0;z-index:5;margin:14px auto;max-width:760px;background:#fff;border:3px solid #c0392b;border-radius:40px;padding:8px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.bar b{font-family:'Comfortaa',sans-serif;color:#c0392b;white-space:nowrap}
+.track{flex:1;height:14px;background:#e3e9ef;border-radius:8px;overflow:hidden}
+.fill{height:100%;width:0;background:repeating-linear-gradient(45deg,#c0392b 0 12px,#fff 12px 24px);transition:width .4s}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 14px 120px;display:grid;gap:18px}
+.card{background:#fffdf6;border:4px solid #2e7d46;border-radius:18px;padding:18px 18px 16px;box-shadow:0 6px 18px rgba(0,0,0,.28);position:relative}
+.card.ok{border-color:#e2a900;background:#fffbe8}
+.num{position:absolute;top:-16px;left:14px;background:#c0392b;color:#fff;font-family:'Comfortaa',sans-serif;font-weight:700;border-radius:20px;padding:3px 14px;border:3px solid #fff}
+.topic{font-size:13px;font-weight:700;color:#2e7d46;text-transform:uppercase;letter-spacing:.5px;margin:6px 0 2px}
+.q{font-size:18px;font-weight:600;margin:0 0 12px;line-height:1.4}
+pre.code{background:#16253a;color:#d7f3d0;border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.5;overflow-x:auto;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid #b9c7d6;border-radius:12px;cursor:pointer;background:#fff;font-size:17px}
+.opt:hover{border-color:#c0392b}
+.opt input{width:20px;height:20px;accent-color:#c0392b}
+input[type=text]{font:inherit;font-size:18px;padding:9px 12px;border:2px solid #b9c7d6;border-radius:12px;width:min(100%,260px)}
+select{font:inherit;font-size:16px;padding:7px 8px;border:2px solid #b9c7d6;border-radius:10px;background:#fff}
+.row{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.row span.l{min-width:150px;font-size:17px}
+.ord{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.ord li{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #b9c7d6;border-radius:12px;padding:6px 10px;font-size:17px}
+.ord li span{flex:1}
+.mv{border:0;background:#2e7d46;color:#fff;border-radius:8px;width:34px;height:34px;font-size:16px;cursor:pointer}
+.mv:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1f6fb2;outline-offset:2px}
+.grid{display:inline-grid;grid-template-columns:repeat(7,38px);gap:3px;vertical-align:top}
+.cell{width:38px;height:38px;border:2px solid #9fb0c2;background:#fff;border-radius:6px;cursor:pointer;padding:0}
+.cell.on{background:#2e7d46;border-color:#1b5a2f}
+.bits{display:inline-grid;grid-template-rows:repeat(7,38px);gap:3px;margin-right:10px;font-family:monospace;font-size:18px;color:#c0392b;font-weight:700}
+.bits div{display:flex;align-items:center}
+.acts{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+button.chk{background:#c0392b;color:#fff;border:0;border-radius:24px;padding:10px 22px;font:700 16px 'Comfortaa',sans-serif;cursor:pointer}
+button.chk:hover{background:#a82f23}
+button.ghost{background:transparent;color:#1f6fb2;border:0;text-decoration:underline;font:inherit;cursor:pointer}
+.fb{font-weight:700;font-size:16px}
+.fb.good{color:#1b7a3a}.fb.bad{color:#b3261e}
+.fb.hint{font-weight:400;color:#444}
+#done{display:none;text-align:center;background:#fff;border:5px solid #e2a900;border-radius:22px;padding:24px;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+#done h2{font-family:'Comfortaa',sans-serif;color:#c0392b;margin:0 0 8px;font-size:28px}
+footer{position:relative;z-index:1;text-align:center;color:#0b1b3f;padding-bottom:100px;font-size:14px}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+@media(max-width:480px){.grid{grid-template-columns:repeat(7,32px)}.cell{width:32px;height:32px}.bits{grid-template-rows:repeat(7,32px)}}
+.letter{background:#fff8e7;border:4px dashed #c0392b;border-radius:18px;padding:20px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.letter h2{font-family:'Comfortaa',sans-serif;color:#c0392b;margin:0 0 6px;font-size:26px}
+.letter label{display:block;font-weight:700;margin:12px 0 4px}
+.letter input[type=text],.letter textarea{width:100%;max-width:none;font:inherit;font-size:17px;padding:9px 12px;border:2px solid #b9c7d6;border-radius:12px;background:#fff}
+.letter textarea{min-height:70px;resize:vertical}
+.letter .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{font-size:14px;color:#444;margin:10px 0 0}
+#prev{width:100%;min-height:200px;font-family:'Noto Sans',sans-serif;background:#fff;border:2px dashed #b9c7d6;border-radius:12px;padding:12px;font-size:16px}
+@media print{body{background:#fff}#snow,.hills,header,.bar,main#main,#done,footer,.acts,.small,.letter label,.letter .two,.letter p{display:none!important}.letter{border:0;box-shadow:none;background:#fff}.letter h2{display:block}#prev{border:0;font-size:20px;min-height:0;height:70vh}}
+@media(max-width:480px){.letter .two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<svg class="hills" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 Q200 10 400 45 T800 40 T1200 35 V90 H0Z" fill="#f4faff"/><path d="M0 70 Q250 40 500 68 T1000 62 T1200 66 V90 H0Z" fill="#e1eef9"/></svg>
+<header>
+<h1>🎄 24 Χριστουγεννιάτικες Ασκήσεις Πληροφορικής 🎅</h1>
+<p>Ε΄ Δημοτικού · Λύσε τις ασκήσεις, πάτα «Έλεγχος», μάζεψε όλα τα αστεράκια ⭐ και στο τέλος γράψε το γράμμα σου στον Άγιο Βασίλη!</p>
+</header>
+<div class="bar" role="status"><b id="score">⭐ 0 / 24</b><div class="track"><div class="fill" id="fill"></div></div></div>
+<main id="main"></main>
+<main><section class="letter" id="letter"><h2>🎅 Γράμμα στον Άγιο Βασίλη</h2>
+<p style="margin:0">Συμπλήρωσε τα πεδία. Το γράμμα γράφεται μόνο του παρακάτω!</p>
+<div class="two"><div><label for="ln">Το όνομά μου</label><input type="text" id="ln"></div><div><label for="lc">Η τάξη μου</label><input type="text" id="lc" placeholder="π.χ. Ε΄1"></div></div>
+<label for="l1">Τι καλό έκανα φέτος;</label><textarea id="l1"></textarea>
+<label for="l2">Τι δώρο θα ήθελα;</label><textarea id="l2"></textarea>
+<label for="l3">Τι ευχή στέλνω σε όλο τον κόσμο;</label><textarea id="l3"></textarea>
+<label for="prev">Το γράμμα σου (μπορείς να το διορθώσεις κι εδώ)</label><textarea id="prev"></textarea>
+<div class="acts"><button class="chk" type="button" id="pr">🖨 Εκτύπωση γράμματος</button><span class="fb" id="cpm" role="status"></span></div>
+<p class="small">Όταν τελειώσεις, πάτα «Εκτύπωση» ή δείξε το γράμμα στον δάσκαλο/τη δασκάλα για να το τυπώσετε μαζί. Δεν χρειάζεται email!</p></section></main>
+<main><div id="done"><h2>🎉 Μπράβο! 🎉</h2><p id="donemsg" style="font-size:18px;margin:0 0 6px"></p><p style="margin:0">Ο Άγιος Βασίλης σου στέλνει ένα εικονικό δώρο: 🎁</p></div></main>
+<footer>Καλά Χριστούγεννα! 🎁 Δεν χρειάζεται email ή λογαριασμός.</footer>
+<script>
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,'').replace(/[.,;]/g,'');
+const TREE=["0001000","0011100","0111110","0011100","0111110","1111111","0001000"];
+const E=[
+{t:'Υλικό ή Λογισμικό;',q:'Ο Άγιος Βασίλης γέμισε το εργαστήριο των ξωτικών με υπολογιστές. Διάλεξε για κάθε στοιχείο αν είναι Υλικό (Hardware) ή Λογισμικό (Software).',k:'match',ch:['Υλικό','Λογισμικό'],items:[['Ποντίκι',0],['Scratch',1],['Οθόνη',0],['Word',1],['Εκτυπωτής',0]],h:'Υλικό είναι ό,τι μπορείς να αγγίξεις· λογισμικό είναι τα προγράμματα.'},
+{t:'Συντομεύσεις',q:'Έγραψες το γράμμα σου στον Άγιο Βασίλη. Ποια συντόμευση χρησιμοποιείς για να ΑΝΤΙΓΡΑΨΕΙΣ το κείμενο;',k:'mc',ch:['Ctrl + C','Ctrl + V','Ctrl + X','Ctrl + Z'],a:0,h:'C από το Copy.'},
+{t:'Αντιγραφή – Επικόλληση',q:'Βάλε σε σωστή σειρά τα βήματα για να αντιγράψεις μια εικόνα με χριστουγεννιάτικο δέντρο σε ένα έγγραφο.',k:'order',items:['Επιλέγω την εικόνα','Πατάω Ctrl + C','Κάνω κλικ στο έγγραφο','Πατάω Ctrl + V'],h:'Πρώτα επιλέγεις, μετά αντιγράφεις, μετά πας στον προορισμό και επικολλάς.'},
+{t:'Αρχεία',q:'Ποιο από τα παρακάτω αρχεία είναι ΕΙΚΟΝΑ;',k:'mc',ch:['gramma.docx','dentro.jpg','tragoudi.mp3','dora.xlsx'],a:1,h:'Οι εικόνες τελειώνουν σε .jpg, .png, .gif.'},
+{t:'Φάκελοι',q:'Φτιάχνεις έναν φάκελο «Χριστούγεννα». Τι μπορείς να βάλεις μέσα σε έναν φάκελο;',k:'mc',ch:['Μόνο εικόνες','Αρχεία και άλλους φακέλους','Μόνο κείμενα','Τίποτα, είναι άδειος πάντα'],a:1,h:'Ένας φάκελος χωράει αρχεία και υποφακέλους.'},
+{t:'Αλγόριθμος',q:'Ένας αλγόριθμος είναι βήματα με σωστή σειρά. Βάλε σε σειρά τον αλγόριθμο για να στολίσεις το δέντρο.',k:'order',items:['Στήνω το δέντρο','Βάζω τα φωτάκια','Κρεμάω τις μπάλες','Βάζω το αστέρι στην κορυφή'],h:'Το αστέρι μπαίνει τελευταίο!'},
+{t:'Δυαδικό σύστημα',q:'Στο δυαδικό σύστημα ο υπολογιστής χρησιμοποιεί μόνο 0 και 1. Το 1 είναι «φωτάκι αναμμένο» και το 0 «σβηστό». Πόσα φωτάκια είναι αναμμένα στο 1 0 1 1 0 ;',k:'text',a:['3','τρια','τρία'],h:'Μέτρα πόσα 1 υπάρχουν.'},
+{t:'Δυαδικό σύστημα',q:'Τα ξωτικά γράφουν τον αριθμό 5 με δυαδικά ψηφία: 4 + 1. Ποιος αριθμός είναι το 101 (δυαδικό);  Θυμήσου: οι θέσεις από δεξιά αξίζουν 1, 2, 4, 8.',k:'text',a:['5','πεντε','πέντε'],h:'1·4 + 0·2 + 1·1.'},
+{t:'Pixel art',q:'Οι εικόνες αποτελούνται από pixels. Κάθε 1 σημαίνει «χρωματισμένο τετραγωνάκι». Κάνε κλικ στα τετράγωνα ώστε να φτιάξεις το δέντρο σύμφωνα με τα δυαδικά αριθμητικά αριστερά.',k:'bitmap',h:'Χρωμάτισε μόνο εκεί που υπάρχει 1.'},
+{t:'Επανάληψη (Scratch)',q:'Δες τον κώδικα. Πόσα δώρα θα έχει ο Άγιος Βασίλης στο τέλος;',code:'δώρα = 0\nεπανάλαβε 5 φορές\n   πρόσθεσε 2 στα δώρα',k:'text',a:['10','δεκα','δέκα'],h:'5 × 2.'},
+{t:'Επανάληψη (Scratch)',q:'Πόσες φορές θα εμφανιστεί η λέξη «Χο» στην οθόνη;',code:'επανάλαβε 3 φορές\n   πες «Χο»\n   πες «Χο»',k:'text',a:['6','έξι','εξι'],h:'Κάθε επανάληψη λέει 2 φορές «Χο».'},
+{t:'Συνθήκη',q:'Αν ο κώδικας λέει «Αν είναι νύχτα τότε άναψε τα φωτάκια, αλλιώς σβήσε τα» και τώρα είναι μέρα, τι θα γίνει;',k:'mc',ch:['Θα ανάψουν τα φωτάκια','Θα σβήσουν τα φωτάκια','Τίποτα απ’ τα δύο','Θα χαλάσει ο υπολογιστής'],a:1,h:'Η συνθήκη δεν ισχύει, άρα εκτελείται το «αλλιώς».'},
+{t:'Μεταβλητές',q:'Η μεταβλητή «δώρα» έχει τιμή 7. Δίνεις 3 δώρα. Ποια τιμή θα έχει τώρα η μεταβλητή;',code:'δώρα = 7\nδώρα = δώρα − 3',k:'text',a:['4','τεσσερα','τέσσερα'],h:'7 − 3.'},
+{t:'Βρες το λάθος (Debug)',q:'Ο αλγόριθμος για να φτιάξεις ένα χριστουγεννιάτικο στολίδι έχει λάθος. Ποιο;',code:'1. Βάζω γκλίτερ\n2. Κόβω το χαρτόνι\n3. Κολλάω το κορδόνι',k:'mc',ch:['Δεν υπάρχει λάθος','Η σειρά: το κόψιμο πρέπει να γίνει πρώτο','Λείπει το τρίτο βήμα','Το γκλίτερ είναι περιττό'],a:1,h:'Πρώτα κόβεις, μετά διακοσμείς.'},
+{t:'Ασφάλεια',q:'Ποιος κωδικός πρόσβασης είναι ο ΠΙΟ ασφαλής;',k:'mc',ch:['123456','santa','Xristougenna','Xm@s!7Ren9#'],a:3,h:'Καλός κωδικός έχει γράμματα, αριθμούς και σύμβολα.'},
+{t:'Ασφάλεια στο διαδίκτυο',q:'Σε ένα online παιχνίδι ένας άγνωστος σου λέει «Δώσε μου τη διεύθυνσή σου να σου στείλω δώρο!». Τι κάνεις;',k:'mc',ch:['Του δίνω τη διεύθυνση','Δεν απαντώ και το λέω σε γονείς ή δάσκαλο','Του δίνω μόνο το όνομά μου','Του στέλνω φωτογραφία μου'],a:1,h:'Ποτέ προσωπικά στοιχεία σε αγνώστους.'},
+{t:'Email',q:'Ποιο σύμβολο υπάρχει πάντα σε μια διεύθυνση email, όπως agios.vasilis@pole.gr ;  (γράψε το σύμβολο)',k:'text',a:['@'],h:'Διαβάζεται «παπάκι» ή «at».'},
+{t:'Μονάδες μνήμης',q:'Βάλε τις μονάδες από τη ΜΙΚΡΟΤΕΡΗ στη ΜΕΓΑΛΥΤΕΡΗ, για να χωρέσουν όλες οι φωτογραφίες των διακοπών.',k:'order',items:['Byte','Kilobyte (KB)','Megabyte (MB)','Gigabyte (GB)'],h:'Byte → KB → MB → GB.'},
+{t:'Επεξεργασία κειμένου',q:'Γράφεις το γράμμα στον Άγιο Βασίλη στο Word. Θέλεις να κάνεις έντονα (bold) τα γράμματα της λέξης «Χρόνια πολλά». Ποια συντόμευση χρησιμοποιείς μετά την επιλογή της;',k:'mc',ch:['Ctrl + B','Ctrl + I','Ctrl + U','Ctrl + P'],a:0,h:'B από το Bold.'},
+{t:'Αλγόριθμοι – Μονοπάτι',q:'Το ξωτικό ξεκινά από τη στήλη 1, γραμμή 1 (πάνω αριστερά). Εκτελεί τον αλγόριθμο. Σε ποιο τετράγωνο καταλήγει;',code:'2 βήματα δεξιά\n1 βήμα κάτω\n1 βήμα αριστερά',k:'mc',ch:['Στήλη 3, γραμμή 2','Στήλη 2, γραμμή 2','Στήλη 2, γραμμή 3','Στήλη 3, γραμμή 1'],a:1,h:'Ξεκίνα από (1,1): δεξιά ×2 → στήλη 3, κάτω → γραμμή 2, αριστερά → στήλη 2.'},
+{t:'Αλγόριθμοι – Συνθήκη',q:'Τι θα πει το ξωτικό όταν δώρα = 8;',code:'αν δώρα > 5 τότε\n   πες «Πολλά δώρα!»\nαλλιώς\n   πες «Λίγα δώρα»',k:'mc',ch:['Πολλά δώρα!','Λίγα δώρα','Και τα δύο','Τίποτα'],a:0,h:'Το 8 είναι μεγαλύτερο από το 5.'},
+{t:'Αλγόριθμοι – Σειρά',q:'Βάλε σε σωστή σειρά τον αλγόριθμο για να στείλεις το γράμμα σου στον Άγιο Βασίλη.',k:'order',items:['Γράφω το γράμμα','Διπλώνω το γράμμα','Το βάζω στον φάκελο','Γράφω τη διεύθυνση «Βόρειος Πόλος»','Το ρίχνω στο γραμματοκιβώτιο'],h:'Πρώτα γράφεις, στο τέλος το ταχυδρομείς.'},
+{t:'Αλγόριθμοι – Σχήμα',q:'Το ξωτικό σχεδιάζει με στυλό. Τι σχήμα θα φτιάξει;',code:'επανάλαβε 4 φορές\n   προχώρα 3 βήματα\n   στρίψε δεξιά 90°',k:'mc',ch:['Τρίγωνο','Τετράγωνο','Αστέρι','Ευθεία γραμμή'],a:1,h:'4 ίσες πλευρές και 4 στροφές των 90°.'},
+{t:'Αλγόριθμοι – Επανάληψη',q:'Πρέπει να τυλίξεις 50 δώρα με τα ίδια 3 βήματα. Ποια ιδέα εξοικονομεί γράψιμο;',k:'mc',ch:['Να γράψω τα 3 βήματα 50 φορές','Να χρησιμοποιήσω επανάληψη: «επανάλαβε 50 φορές»','Να τυλίξω μόνο 1 δώρο','Να μην κάνω αλγόριθμο'],a:1,h:'Η επανάληψη κάνει τον κώδικα μικρότερο.'}
+];
+const main=document.getElementById('main');let solved=new Set();
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const shuffle=a=>{let b=a.map((v,i)=>[v,i]);for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+E.forEach((x,i)=>{
+ const c=el('section','card');c.appendChild(el('div','num','Άσκηση '+(i+1)));
+ c.appendChild(el('div','topic',x.t));c.appendChild(el('p','q',x.q));
+ if(x.code)c.appendChild(el('pre','code',x.code.replace(/</g,'&lt;')));
+ const body=el('div');c.appendChild(body);let getOk,show;
+ if(x.k==='mc'){const o=el('div','opts');x.ch.forEach((t,j)=>{const l=el('label','opt');l.innerHTML=`<input type="radio" name="q${i}" value="${j}"> <span></span>`;l.querySelector('span').textContent=t;o.appendChild(l)});body.appendChild(o);getOk=()=>{const s=o.querySelector('input:checked');return s?+s.value===x.a:null};show=()=>{o.querySelectorAll('input')[x.a].checked=true}}
+ if(x.k==='text'){const t=el('input');t.type='text';t.setAttribute('aria-label','Απάντηση');t.placeholder='Η απάντησή σου';body.appendChild(t);getOk=()=>t.value.trim()?x.a.map(norm).includes(norm(t.value)):null;show=()=>t.value=x.a[0]}
+ if(x.k==='match'){const ss=[];x.items.forEach(([n,a])=>{const r=el('div','row');r.appendChild(el('span','l',n));const s=el('select');s.setAttribute('aria-label',n);s.innerHTML='<option value="">— διάλεξε —</option>'+x.ch.map((c,j)=>`<option value="${j}">${c}</option>`).join('');r.appendChild(s);body.appendChild(r);ss.push([s,a])});getOk=()=>ss.some(([s])=>s.value==='')?null:ss.every(([s,a])=>+s.value===a);show=()=>ss.forEach(([s,a])=>s.value=a)}
+ if(x.k==='order'){let ord=shuffle(x.items);if(ord.every((p,k)=>p[1]===k))ord.reverse();const ul=el('ol','ord');const draw=()=>{ul.innerHTML='';ord.forEach((p,k)=>{const li=el('li');li.innerHTML='<b>'+(k+1)+'.</b><span></span>';li.querySelector('span').textContent=p[0];[['▲',-1,'Πάνω'],['▼',1,'Κάτω']].forEach(([s,d,lab])=>{const b=el('button','mv',s);b.type='button';b.setAttribute('aria-label',lab+': '+p[0]);b.onclick=()=>{const n=k+d;if(n<0||n>=ord.length)return;[ord[k],ord[n]]=[ord[n],ord[k]];draw()};li.appendChild(b)});ul.appendChild(li)})};draw();body.appendChild(ul);getOk=()=>ord.every((p,k)=>p[1]===k);show=()=>{ord.sort((a,b)=>a[1]-b[1]);draw()}}
+ if(x.k==='bitmap'){const bits=el('div','bits');TREE.forEach(r=>bits.appendChild(el('div','',r)));const g=el('div','grid');const cells=[];TREE.forEach((r,y)=>{for(let k=0;k<7;k++){const b=el('button','cell');b.type='button';b.setAttribute('aria-label','γραμμή '+(y+1)+', στήλη '+(k+1));b.onclick=()=>b.classList.toggle('on');g.appendChild(b);cells.push([b,r[k]==='1'])}});body.appendChild(bits);body.appendChild(g);getOk=()=>cells.some(([b])=>b.classList.contains('on'))?cells.every(([b,a])=>b.classList.contains('on')===a):null;show=()=>cells.forEach(([b,a])=>b.classList.toggle('on',a))}
+ const acts=el('div','acts');const bt=el('button','chk','Έλεγχος');bt.type='button';const fb=el('span','fb');fb.setAttribute('role','status');const sh=el('button','ghost','Δείξε μου τη λύση');sh.type='button';sh.hidden=true;acts.append(bt,fb,sh);c.appendChild(acts);
+ let tries=0;
+ bt.onclick=()=>{const r=getOk();if(r===null){fb.className='fb hint';fb.textContent='Συμπλήρωσε πρώτα την απάντησή σου.';return}
+  if(r){fb.className='fb good';fb.textContent='✔ Σωστό! ⭐';c.classList.add('ok');solved.add(i);upd();bt.disabled=true}
+  else{tries++;fb.className='fb bad';fb.innerHTML='✘ Δοκίμασε ξανά. <span class="hint" style="font-weight:400;color:#444"></span>';fb.querySelector('span').textContent='Υπόδειξη: '+x.h;if(tries>=2)sh.hidden=false}};
+ sh.onclick=()=>{show();fb.className='fb hint';fb.textContent='Η λύση φαίνεται παραπάνω. Πάτα «Έλεγχος» για να συνεχίσεις.';sh.hidden=true};
+ main.appendChild(c)});
+function upd(){const n=solved.size;document.getElementById('score').textContent='⭐ '+n+' / '+E.length;document.getElementById('fill').style.width=(n*100/E.length)+'%';
+ if(n===E.length){const d=document.getElementById('done');d.style.display='block';document.getElementById('donemsg').textContent='Έλυσες και τις '+E.length+' ασκήσεις! Είσαι πραγματικό ξωτικό της Πληροφορικής!';d.scrollIntoView({behavior:'smooth',block:'center'})}}
+
+(function(){const g=i=>document.getElementById(i);let manual=false;
+ const build=()=>{const n=g('ln').value.trim()||'……',c=g('lc').value.trim(),a=g('l1').value.trim(),b=g('l2').value.trim(),w=g('l3').value.trim();
+  return 'Αγαπητέ Άγιε Βασίλη,\n\nΧρόνια πολλά! Με λένε '+n+(c?' και πηγαίνω στην '+c+' τάξη':'')+'.\n\n'+(a?'Φέτος έκανα αυτό το καλό: '+a+'\n\n':'')+(b?'Θα ήθελα για δώρο: '+b+'\n\n':'')+(w?'Η ευχή μου για όλο τον κόσμο: '+w+'\n\n':'')+'Σε ευχαριστώ πολύ!\n\nΜε αγάπη,\n'+n};
+ const upd=()=>{if(!manual)g('prev').value=build()};
+ ['ln','lc','l1','l2','l3'].forEach(i=>g(i).addEventListener('input',()=>{manual=false;upd()}));g('prev').addEventListener('input',()=>{manual=true});upd();
+ g('pr').onclick=()=>{const m=g('cpm');try{window.print();m.textContent=''}catch(e){m.className='fb hint';m.textContent='Δείξε το γράμμα στον δάσκαλο/τη δασκάλα.'}}})();
+// χιόνι
+(function(){const cv=document.getElementById('snow');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const x=cv.getContext('2d');let W,H,f=[];
+ function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;f=Array.from({length:Math.round(W/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.4+Math.random()*1.2,d:Math.random()*6}))}
+ rs();addEventListener('resize',rs);
+ (function loop(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';f.forEach(p=>{p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.5;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(loop)})()})();
+</script>
+</body>
+</html>

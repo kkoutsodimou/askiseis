@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 Χριστουγεννιάτικες Κάρτες Πληροφορικής – Α΄ Δημοτικού</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Noto+Sans:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:'Noto Sans',system-ui,sans-serif;color:#1d2b3a;background:linear-gradient(180deg,#f6f9fc 0%,#e6eff7 70%,#dbe8f3 100%);min-height:100vh;overflow-x:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hills{position:fixed;left:0;right:0;bottom:0;width:100%;height:110px;z-index:0;pointer-events:none}
+.top{position:fixed;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,#c0392b 0 28px,#fff 28px 40px,#2e7d46 40px 68px,#fff 68px 80px);z-index:3}
+header{position:relative;z-index:1;text-align:center;padding:26px 14px 4px}
+h1{font-family:'Comfortaa',sans-serif;font-size:clamp(22px,4.4vw,34px);margin:0;color:#16314f}
+.dots{display:flex;justify-content:center;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.dot{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #c9d6e2;transition:.3s}
+.dot.cur{border-color:#c0392b;transform:scale(1.25)}
+.dot.ok{background:#f2b632;border-color:#d89a10}
+main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:12px 14px 130px}
+.card{background:#fff;border:2px solid #e3eaf1;border-radius:28px;padding:22px 20px 20px;box-shadow:0 10px 30px rgba(22,49,79,.10);text-align:center;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.badge{display:inline-block;font:700 15px 'Comfortaa',sans-serif;color:#fff;background:#c0392b;border-radius:20px;padding:4px 16px;margin-bottom:10px}
+.big{font-size:60px;line-height:1.1;margin:4px 0 8px;letter-spacing:6px}
+.q{font:700 clamp(21px,4.2vw,27px)/1.35 'Comfortaa',sans-serif;margin:6px 0 16px;color:#16314f}
+.say{background:#eef4fa;border:0;border-radius:24px;padding:8px 16px;font:600 15px 'Noto Sans',sans-serif;color:#1f6fb2;cursor:pointer;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.opt{border:3px solid #d5e0ea;background:#fff;border-radius:22px;padding:14px 8px;cursor:pointer;font:600 19px 'Noto Sans',sans-serif;color:#16314f;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:112px;justify-content:center;transition:.15s}
+.opt .e{font-size:52px;line-height:1}
+.opt:hover{border-color:#c0392b;transform:translateY(-2px)}
+.opt.good{background:#e8f6ec;border-color:#2e7d46}
+.opt.bad{background:#fdeceb;border-color:#c0392b;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{min-height:34px;margin-top:14px;font:700 20px 'Comfortaa',sans-serif}
+.fb.g{color:#1b7a3a}.fb.b{color:#b3261e}
+.next{display:none;margin:12px auto 0;background:#c0392b;color:#fff;border:0;border-radius:30px;padding:12px 32px;font:700 19px 'Comfortaa',sans-serif;cursor:pointer}
+.next.show{display:block}
+.next:hover{background:#a82f23}
+button:focus-visible{outline:3px solid #1f6fb2;outline-offset:3px}
+.end{font-size:64px}
+.end h2{font-family:'Comfortaa',sans-serif;color:#c0392b;margin:6px 0 8px;font-size:30px}
+.end p{font-size:20px;margin:0 0 14px}
+#fs{position:fixed;right:12px;top:16px;z-index:5;background:#fff;border:2px solid #d5e0ea;border-radius:12px;padding:7px 11px;font-size:16px;cursor:pointer}
+@media(min-width:1100px){main{zoom:1.35}header{zoom:1.35}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.card,.opt.bad{animation:none}}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<svg class="hills" viewBox="0 0 800 110" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 70 Q150 20 300 62 T600 55 T800 48 V110 H0Z" fill="#ffffff" opacity=".85"/>
+<path d="M0 90 Q200 52 400 84 T800 76 V110 H0Z" fill="#ffffff"/>
+<g fill="#2e7d46" opacity=".55"><path d="M70 82 l14 -30 l14 30z"/><path d="M96 84 l10 -22 l10 22z"/><path d="M690 80 l13 -28 l13 28z"/></g>
+</svg>
+<button id="fs" title="Πλήρης οθόνη" aria-label="Πλήρης οθόνη">⛶</button>
+<header><h1>🎄 Χριστουγεννιάτικες Κάρτες Πληροφορικής</h1><div class="dots" id="dots" aria-label="Πρόοδος"></div></header>
+<main id="m"></main>
+<script>
+const E=[
+{big:"👀",q:"Πού βλέπουμε την εικόνα του υπολογιστή;",o:[["🖥️","Οθόνη"],["⌨️","Πληκτρολόγιο"],["🖱️","Ποντίκι"]],a:0},
+{big:"✍️",q:"Με ποιο γράφουμε γράμματα και αριθμούς;",o:[["🖥️","Οθόνη"],["⌨️","Πληκτρολόγιο"],["🖱️","Ποντίκι"]],a:1},
+{big:"➡️",q:"Ποιο μετακινεί το βελάκι στην οθόνη;",o:[["⌨️","Πληκτρολόγιο"],["🖨️","Εκτυπωτής"],["🖱️","Ποντίκι"]],a:2},
+{big:"👆",q:"Για να διαλέξουμε κάτι στην οθόνη, τι κάνουμε με το ποντίκι;",o:[["👆","Κάνουμε κλικ"],["🎤","Φωνάζουμε"],["🔌","Τραβάμε το καλώδιο"]],a:0},
+{big:"📄",q:"Ποιο βγάζει τη ζωγραφιά μας σε χαρτί;",o:[["🎧","Ακουστικά"],["🖨️","Εκτυπωτής"],["📷","Κάμερα"]],a:1},
+{big:"🎵",q:"Με ποιο ακούμε μουσική χωρίς να ενοχλούμε τους άλλους;",o:[["🎧","Ακουστικά"],["🖱️","Ποντίκι"],["🖥️","Οθόνη"]],a:0},
+{big:"🔴",q:"Πριν σβήσουμε τον υπολογιστή, τι κάνουμε σωστά;",o:[["🔌","Βγάζουμε το φις"],["✅","Τον κλείνουμε από το μενού"],["👊","Χτυπάμε την οθόνη"]],a:1},
+{big:"🎄⭐🎄⭐🎄❓",q:"Τι έρχεται στο τέλος του μοτίβου;",o:[["🎄","Δέντρο"],["⭐","Αστέρι"],["🎁","Δώρο"]],a:1},
+{big:"🎄🧦🎁",q:"Για να στολίσουμε το δέντρο, τι κάνουμε πρώτο;",o:[["⭐","Βάζουμε το αστέρι"],["🎄","Στήνουμε το δέντρο"],["🔔","Βάζουμε τις καμπάνες"]],a:1},
+{big:"💬",q:"Ένας άγνωστος μας γράφει στο διαδίκτυο. Τι κάνουμε;",o:[["🗣️","Το λέμε σε έναν μεγάλο"],["📞","Του λέμε πού μένουμε"],["🤐","Του απαντάμε μόνοι μας"]],a:0}
+];
+const m=document.getElementById('m'),dots=document.getElementById('dots');
+let i=0,score=0,done=[],tries=0;
+E.forEach((_,k)=>{const d=document.createElement('div');d.className='dot';dots.appendChild(d)});
+function paint(){[...dots.children].forEach((d,k)=>{d.className='dot'+(done[k]?' ok':'')+(k===i?' cur':'')})}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='el-GR';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function show(){
+ if(i>=E.length){m.innerHTML='<div class="card end"><div>🎅🎄🎁</div><h2>Μπράβο!</h2><p>Πήρες '+score+' αστεράκια από '+E.length+'!<br>Είσαι σπουδαίος/α μικρός/ή πληροφορικός/ή.</p><button class="next show" id="again">Παίζω ξανά</button></div>';
+  document.getElementById('again').onclick=()=>{i=0;score=0;done=[];paint();show()};paint();return}
+ const e=E[i];tries=0;
+ m.innerHTML='<div class="card"><span class="badge">Κάρτα '+(i+1)+' / '+E.length+'</span><div class="big" aria-hidden="true">'+e.big+'</div><button class="say" id="say">🔊 Άκουσε την ερώτηση</button><div class="q" id="q">'+e.q+'</div><div class="opts" id="opts"></div><div class="fb" id="fb" role="status" aria-live="polite"></div><button class="next" id="nx">Επόμενη κάρτα ➜</button></div>';
+ const box=document.getElementById('opts'),fb=document.getElementById('fb'),nx=document.getElementById('nx');
+ document.getElementById('say').onclick=()=>say(e.q);
+ e.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="e">'+o[0]+'</span><span>'+o[1]+'</span>';
+  b.onclick=()=>{
+   if(nx.classList.contains('show'))return;
+   if(k===e.a){b.classList.add('good');fb.className='fb g';fb.textContent='Μπράβο! ⭐';
+    score++;done[i]=true;paint();
+    [...box.children].forEach(x=>x.disabled=true);nx.classList.add('show');nx.focus()}
+   else{tries++;b.classList.add('bad');fb.className='fb b';fb.textContent='Δοκίμασε ξανά 🙂';setTimeout(()=>b.classList.remove('bad'),400)}
+  };box.appendChild(b)});
+ nx.onclick=()=>{i++;show()};paint();
+}
+show();
+document.getElementById('fs').onclick=()=>{const d=document.documentElement;if(!document.fullscreenElement){(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d)}else{document.exitFullscreen()}};
+// snow
+const cv=document.getElementById('snow'),cx=cv.getContext('2d');let fl=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight;fl=Array.from({length:Math.round(innerWidth/22)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*2.4,v:.25+Math.random()*.6,s:Math.random()*6}))}
+rs();addEventListener('resize',rs);
+(function f(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.95)';cx.strokeStyle='rgba(150,175,200,.35)';
+ fl.forEach(p=>{p.y+=p.v;p.s+=.01;p.x+=Math.sin(p.s)*.3;if(p.y>cv.height+5){p.y=-5;p.x=Math.random()*cv.width}cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();cx.stroke()});requestAnimationFrame(f)})();
+</script>
+</body>
+</html>

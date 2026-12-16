@@ -122,7 +122,7 @@ const PAGES=[
 {ic:'🖌️',t:'Ζωγραφίζω!',i:'Διάλεξε χρώμα και ζωγράφισε με το ποντίκι ή με το δάχτυλο.'},
 {ic:'🌳',t:'Φτιάχνω τον κήπο μου',i:'Σύρε ζωάκια, λουλούδια και πολλά άλλα μέσα στην εικόνα. Πάτα ένα αντικείμενο και μετά ➕ για να μεγαλώσει ή ➖ για να μικρύνει. Για να το πετάξεις, σύρε το στον κάδο.'},
 {ic:'🧺',t:'Ζώα ή φρούτα;',i:'Σύρε κάθε εικόνα στο σωστό καλάθι.'},
-{ic:'🪣',t:'Χρωματίζω το σπίτι',i:'Διάλεξε χρώμα και πάτα πάνω στην εικόνα για να τη βάψεις.'},
+{ic:'🖍️',t:'Χρωματίζω το σπίτι',i:'Διάλεξε χρώμα και πάτα πάνω στην εικόνα για να τη βάψεις.'},
 {ic:'🔦',t:'Βρες τη σκιά',i:'Σύρε κάθε εικόνα πάνω στη σκιά της.'},
 {ic:'🤖',t:'Φτιάχνω ρομπότ',i:'Σύρε κομμάτια και φτιάξε το δικό σου ρομπότ! Πάτα ένα κομμάτι και μετά ➕ ή ➖ για να το μεγαλώσεις ή να το μικρύνεις.'},
 {ic:'⭐',t:'Ένωσε τις τελείες: Αστέρι',i:'Πάτα τις τελείες με τη σειρά, από το 1 μέχρι το τέλος.'},
@@ -132,7 +132,7 @@ const PAGES=[
 {ic:'🦋',t:'Μόνος σου: Πεταλούδα',i:'Ένωσε μόνος σου τις τελείες, από το 1 μέχρι το τέλος. Μπορείς να πατάς τις τελείες ή να σέρνεις το δάχτυλο από τελεία σε τελεία.'},
 {ic:'✨',t:'Η μαγική σφραγίδα',i:'Διάλεξε μια σφραγίδα και σύρε το δάχτυλο: αφήνει πίσω της ένα μαγικό μονοπάτι! Ζωγράφισε ουρανό, θάλασσα ή ό,τι φανταστείς.'},
 {ic:'🦄',t:'Φτιάξε ένα αστείο πλάσμα',i:'Πάτα τα βελάκια ◀ ▶ και διάλεξε καπέλο, κεφάλι, ρούχα και παπούτσια. Δώσε του ένα όνομα!'},
-{ic:'🐝',t:'Η μέλισσα βρίσκει το λουλούδι',i:'Δώσε εντολές στη μέλισσα με τα βελάκια. Μετά πάτα ▶ και δες αν θα φτάσει στο λουλούδι! Πρόσεξε τις πέτρες.'},
+{ic:'🐝',t:'Η μέλισσα βρίσκει το λουλούδι',i:'Δώσε εντολές στη μέλισσα με τα βελάκια. Μετά πάτα ▶ και δες αν θα φτάσει στο λουλούδι! Πρόσεξε τα τούβλα.'},
 {ic:'🎵',t:'Φτιάξε τη δική σου μουσική',i:'Πάτα τα κουτάκια για να βάλεις νότες. Μετά πάτα ▶ και άκου τη μελωδία σου!'}];
 const done=Array(15).fill(false);const NP=15;let cur=0;
 function setDone(n){if(done[n])return;done[n]=true;$$('.tab')[n].classList.add('done');$('#sc').textContent='⭐ '+done.filter(Boolean).length+'/'+NP;beep(880,.2)}
@@ -187,7 +187,7 @@ function board(B,cls,items,sz,need,pn,rs){B.innerHTML=`<div class="stage ${cls}"
  $('#clr'+pn).onclick=()=>{$$('.stg',st).forEach(s=>s.remove());sel=null;$('#mg'+pn).textContent=''};
  if(rs){const zoom=f=>{const m=$('#mg'+pn);if(!sel){m.textContent='Πάτα πρώτα ένα αντικείμενο στην εικόνα 👆';return}m.textContent='';const k=Math.max(.5,Math.min(3.2,sel._k*f));sel._k=k;const px=sz*k;sel.style.setProperty('--sz',px+'px');sel.style.fontSize=(px*.9)+'px';const r=st.getBoundingClientRect();sel.style.left=Math.max(0,Math.min(r.width-px,parseFloat(sel.style.left)))+'px';sel.style.top=Math.max(0,Math.min(r.height-px,parseFloat(sel.style.top)))+'px';beep(f>1?600:420,.06)};
   $('#big'+pn).onclick=()=>zoom(1.25);$('#sml'+pn).onclick=()=>zoom(0.8)}}
-board($('#p1 .body'),'scene',['🌳','🌲','🌸','🌻','🌷','🍄','🏠','⛺','☀️','☁️','🌈','🐶','🐱','🐰','🐦','🦋','🐝','🐞','🐢','🚗','🚲','🎈','🪁','⚽','🍎','🦆','🐑','🐄','🌙','⭐'],56,5,1,true);
+board($('#p1 .body'),'scene',['🌳','🌲','🌸','🌻','🌷','🍄','🏠','⛺','☀️','☁️','🌈','🐶','🐱','🐰','🐦','🦋','🐝','🐞','🐢','🚗','🚲','🎈','🎁','⚽','🍎','🦆','🐑','🐄','🌙','⭐'],56,5,1,true);
 const P=(c)=>`<svg viewBox="0 0 56 56">${c}</svg>`;
 const ROB=[
 P('<rect x="8" y="10" width="40" height="36" rx="10" fill="#2ec4b6"/><rect x="14" y="16" width="28" height="12" rx="4" fill="#fff" opacity=".35"/>'),
@@ -282,7 +282,7 @@ dotPage(10,[[200,115],[150,50],[70,60],[40,120],[95,165],[60,225],[120,255],[172
 })();
 // ---------- Page 13: creature maker
 (function(){const B=$('#p12 .body');
- const R=[{a:['🎩','👑','🧢','🎓','👒','⛑️','🪖','—'],s:56},{a:['🐶','🐱','🐰','🦁','🐸','🐵','🐼','🐷','🦄','🐙','🐲','🦊'],s:96},{a:['👕','🧥','👗','🦺','🥋','🎽','👘','🧸'],s:80},{a:['👟','🥾','🩴','👠','🧦','🩰','⛸️','🛼'],s:56}];
+ const R=[{a:['🎩','👑','🧢','🎓','👒','⛑️','🎀','—'],s:56},{a:['🐶','🐱','🐰','🦁','🐸','🐵','🐼','🐷','🦄','🐙','🐲','🦊'],s:96},{a:['👕','🧥','👗','🧣','🥋','🎽','👘','🧸'],s:80},{a:['👟','🥾','👡','👠','🧦','👞','⛸️','👢'],s:56}];
  const idx=R.map(()=>0),ch=R.map(()=>false);
  B.innerHTML=`<div class="cr" id="cr13"></div><div class="tools"><button class="tb" id="rn13">🎲 Τυχαίο</button></div><div class="msg" id="mg13"></div>`;
  const box=$('#cr13');
@@ -299,7 +299,7 @@ dotPage(10,[[200,115],[150,50],[70,60],[40,120],[95,165],[60,225],[120,255],[172
  let lv=0,prog=[],running=false,tk=0;const ARW={U:'⬆️',D:'⬇️',L:'⬅️',R:'➡️'};
  B.innerHTML=`<div class="msg" id="lv14" style="margin:0"></div><div class="gridb" id="gr14"></div><div class="prog" id="pg14" aria-label="εντολές"></div><div class="tools"><button class="tb" data-m="U" aria-label="πάνω">⬆️</button><button class="tb" data-m="D" aria-label="κάτω">⬇️</button><button class="tb" data-m="L" aria-label="αριστερά">⬅️</button><button class="tb" data-m="R" aria-label="δεξιά">➡️</button></div><div class="tools"><button class="tb" id="bk14">⌫ Σβήσε</button><button class="tb" id="go14" style="background:#d9f5d2">▶ Πάμε!</button><button class="tb" id="rs14">↺ Ξανά</button></div><div class="msg" id="mg14"></div>`;
  const gr=$('#gr14'),pg=$('#pg14'),mg=$('#mg14');
- function draw(pos,bump){const l=L[lv];gr.innerHTML='';for(let y=0;y<4;y++)for(let x=0;x<5;x++){const c=document.createElement('div');c.className='gc';let t='';if(l.r.some(a=>a[0]===x&&a[1]===y))t='🪨';if(l.g[0]===x&&l.g[1]===y)t='🌻';if(pos[0]===x&&pos[1]===y){t='🐝';if(bump)c.classList.add('bump')}c.textContent=t;gr.appendChild(c)}
+ function draw(pos,bump){const l=L[lv];gr.innerHTML='';for(let y=0;y<4;y++)for(let x=0;x<5;x++){const c=document.createElement('div');c.className='gc';let t='';if(l.r.some(a=>a[0]===x&&a[1]===y))t='🧱';if(l.g[0]===x&&l.g[1]===y)t='🌻';if(pos[0]===x&&pos[1]===y){t='🐝';if(bump)c.classList.add('bump')}c.textContent=t;gr.appendChild(c)}
   pg.innerHTML='';prog.forEach(m=>{const s=document.createElement('span');s.textContent=ARW[m];pg.appendChild(s)});$('#lv14').textContent='Επίπεδο '+(lv+1)+' από 3'}
  function reset(){tk++;running=false;draw(L[lv].s)}
  $$('.tb[data-m]',B).forEach(b=>b.onclick=()=>{if(running||prog.length>=14)return;prog.push(b.dataset.m);mg.textContent='';draw(L[lv].s);beep(500,.05)});

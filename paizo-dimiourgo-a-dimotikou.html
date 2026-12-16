@@ -19,7 +19,7 @@ h1 span{color:var(--p1)}
 .ib{background:#fff;border:2px solid var(--line);border-radius:12px;font-size:17px;padding:4px 10px;cursor:pointer;color:var(--ink)}
 .tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 10px}
 .tab{position:relative;width:clamp(36px,9.4vw,58px);height:clamp(36px,9.4vw,58px);border-radius:50%;border:3px solid #fff;background:var(--c);font-size:clamp(18px,4.8vw,28px);padding:0;cursor:pointer;box-shadow:0 4px 0 #0002;transition:.15s;color:#fff}
-.tab:nth-child(1){--c:var(--p1)}.tab:nth-child(2){--c:var(--p2)}.tab:nth-child(3){--c:var(--p3)}.tab:nth-child(4){--c:var(--p4)}.tab:nth-child(5){--c:var(--p5)}.tab:nth-child(6){--c:#4cc26e}.tab:nth-child(7){--c:#ffa726}.tab:nth-child(8){--c:#ef5da8}.tab:nth-child(9){--c:#29b6f6}.tab:nth-child(10){--c:#26a69a}.tab:nth-child(11){--c:#ab47bc}
+.tab:nth-child(1){--c:var(--p1)}.tab:nth-child(2){--c:var(--p2)}.tab:nth-child(3){--c:var(--p3)}.tab:nth-child(4){--c:var(--p4)}.tab:nth-child(5){--c:var(--p5)}.tab:nth-child(6){--c:#4cc26e}.tab:nth-child(7){--c:#ffa726}.tab:nth-child(8){--c:#ef5da8}.tab:nth-child(9){--c:#29b6f6}.tab:nth-child(10){--c:#26a69a}.tab:nth-child(11){--c:#ab47bc}.tab:nth-child(12){--c:#ff8a3d}.tab:nth-child(13){--c:#e84a9a}.tab:nth-child(14){--c:#19a7ce}.tab:nth-child(15){--c:#7bc043}
 .tab.cur{transform:translateY(-4px) scale(1.12);box-shadow:0 8px 0 #0002,0 0 0 4px var(--c)}
 .tab .ck{color:#2e9b57;position:absolute;right:-6px;top:-6px;font-size:13px;background:#fff;border-radius:50%;width:19px;height:19px;display:none;align-items:center;justify-content:center;box-shadow:0 1px 3px #0004}
 .tab.done .ck{display:flex}
@@ -44,6 +44,7 @@ canvas.pc{display:block;width:100%;border:3px solid var(--line);border-radius:18
 .stage.rob{background-color:#f1f6ff;background-image:radial-gradient(#c6d4f0 2px,transparent 2px);background-size:26px 26px}
 .stg{position:absolute;font-size:clamp(34px,8vw,52px);line-height:1;cursor:grab;touch-action:none;user-select:none;width:var(--sz);height:var(--sz);display:flex;align-items:center;justify-content:center}
 .stg svg{width:100%;height:100%;display:block;pointer-events:none}
+.stg.sel{outline:3px dashed #ef5da8;outline-offset:3px;border-radius:12px}
 .trash{position:absolute;right:8px;bottom:8px;width:56px;height:56px;border-radius:16px;background:#ffffffcc;border:3px dashed #c9bfa5;display:flex;align-items:center;justify-content:center;font-size:30px}
 .trash.hot{background:#ffe0dc;border-color:var(--p1);transform:scale(1.12)}
 .tray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px;padding:8px;background:#faf6ea;border-radius:16px}
@@ -86,12 +87,30 @@ canvas.pc{display:block;width:100%;border:3px solid var(--line);border-radius:18
 button:focus-visible{outline:3px solid var(--p3);outline-offset:2px}
 @media(min-width:1100px){.wrap{zoom:1.25}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sty{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.sty .tb{font-size:26px;min-width:50px;height:50px;padding:0 6px}
+.cvx{width:100%;display:block;border:3px solid var(--line);border-radius:18px;background:#fff;touch-action:none;cursor:crosshair}
+.cr{display:flex;flex-direction:column;align-items:center;gap:2px;background:linear-gradient(#f3ecff,#fff);border:3px solid var(--line);border-radius:22px;padding:10px}
+.crr{display:flex;align-items:center;gap:8px}
+.crr .big{width:min(40vw,170px);text-align:center;line-height:1.1}
+.cr input{font:700 20px 'Comfortaa',sans-serif;text-align:center;border:3px solid var(--line);border-radius:14px;padding:8px;width:min(80%,300px);margin-top:6px}
+.gridb{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:340px;margin:8px auto;background:#d9f0c7;padding:6px;border-radius:16px;border:3px solid var(--line)}
+.gc{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(28px,8vw,42px);background:#eef9e3;border-radius:10px}
+.gc.bump{animation:sh .35s}
+.prog{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:50px;padding:8px;background:#faf6ea;border-radius:14px;margin:6px auto;max-width:380px}
+.prog span{width:38px;height:38px;border-radius:10px;background:#fff;border:2.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px}
+.mus{display:grid;grid-template-columns:44px repeat(8,1fr);gap:4px;max-width:420px;margin:8px auto}
+.mus .lb{font-size:28px;text-align:center;align-self:center}
+.mc{aspect-ratio:1;border-radius:10px;border:2.5px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.mc.on{background:var(--k);border-color:#27303f}
+.mc.ph{outline:4px solid #27303f}
+.szr{flex-wrap:nowrap}.szr input{flex:1;max-width:240px;accent-color:var(--p1)}.szp{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#faf6ea;border-radius:14px;flex:none}
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 <div class="wrap">
- <div class="hd"><h1>🎨 Παίζω και <span>Δημιουργώ</span></h1><div class="hb"><span class="pill" id="sc">⭐ 0/11</span><button class="ib" id="fs" title="Πλήρης οθόνη" aria-label="Πλήρης οθόνη">⛶</button></div></div>
+ <div class="hd"><h1>🎨 Παίζω και <span>Δημιουργώ</span></h1><div class="hb"><span class="pill" id="sc">⭐ 0/15</span><button class="ib" id="fs" title="Πλήρης οθόνη" aria-label="Πλήρης οθόνη">⛶</button></div></div>
  <div class="tabs" id="tabs"></div>
  <div id="ps"></div>
 </div>
@@ -101,24 +120,28 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const COL=['#ff4d4d','#ff9f1c','#ffd93d','#4cc26e','#2ec4b6','#4d8cff','#8b5cf6','#ff7eb6','#8a5a2b','#27303f'];
 const PAGES=[
 {ic:'🖌️',t:'Ζωγραφίζω!',i:'Διάλεξε χρώμα και ζωγράφισε με το ποντίκι ή με το δάχτυλο.'},
-{ic:'🌳',t:'Φτιάχνω τον κήπο μου',i:'Σύρε ζωάκια, λουλούδια και πολλά άλλα μέσα στην εικόνα. Για να τα πετάξεις, σύρε τα στον κάδο.'},
+{ic:'🌳',t:'Φτιάχνω τον κήπο μου',i:'Σύρε ζωάκια, λουλούδια και πολλά άλλα μέσα στην εικόνα. Πάτα ένα αντικείμενο και μετά ➕ για να μεγαλώσει ή ➖ για να μικρύνει. Για να το πετάξεις, σύρε το στον κάδο.'},
 {ic:'🧺',t:'Ζώα ή φρούτα;',i:'Σύρε κάθε εικόνα στο σωστό καλάθι.'},
 {ic:'🪣',t:'Χρωματίζω το σπίτι',i:'Διάλεξε χρώμα και πάτα πάνω στην εικόνα για να τη βάψεις.'},
 {ic:'🔦',t:'Βρες τη σκιά',i:'Σύρε κάθε εικόνα πάνω στη σκιά της.'},
-{ic:'🤖',t:'Φτιάχνω ρομπότ',i:'Σύρε κομμάτια και φτιάξε το δικό σου ρομπότ!'},
+{ic:'🤖',t:'Φτιάχνω ρομπότ',i:'Σύρε κομμάτια και φτιάξε το δικό σου ρομπότ! Πάτα ένα κομμάτι και μετά ➕ ή ➖ για να το μεγαλώσεις ή να το μικρύνεις.'},
 {ic:'⭐',t:'Ένωσε τις τελείες: Αστέρι',i:'Πάτα τις τελείες με τη σειρά, από το 1 μέχρι το τέλος.'},
 {ic:'🏠',t:'Ένωσε τις τελείες: Σπιτάκι',i:'Πάτα τις τελείες με τη σειρά, από το 1 μέχρι το τέλος.'},
 {ic:'🐠',t:'Ένωσε τις τελείες: Ψαράκι',i:'Πάτα τις τελείες με τη σειρά, από το 1 μέχρι το τέλος.'},
 {ic:'🌲',t:'Μόνος σου: Δέντρο',i:'Ένωσε μόνος σου τις τελείες, από το 1 μέχρι το τέλος. Αυτή τη φορά δεν υπάρχει βοήθεια! Πάτα τις τελείες ή σύρε το δάχτυλο από τελεία σε τελεία.'},
-{ic:'🦋',t:'Μόνος σου: Πεταλούδα',i:'Ένωσε μόνος σου τις τελείες, από το 1 μέχρι το τέλος. Μπορείς να πατάς τις τελείες ή να σέρνεις το δάχτυλο από τελεία σε τελεία.'}];
-const done=Array(11).fill(false);const NP=11;let cur=0;
+{ic:'🦋',t:'Μόνος σου: Πεταλούδα',i:'Ένωσε μόνος σου τις τελείες, από το 1 μέχρι το τέλος. Μπορείς να πατάς τις τελείες ή να σέρνεις το δάχτυλο από τελεία σε τελεία.'},
+{ic:'✨',t:'Η μαγική σφραγίδα',i:'Διάλεξε μια σφραγίδα και σύρε το δάχτυλο: αφήνει πίσω της ένα μαγικό μονοπάτι! Ζωγράφισε ουρανό, θάλασσα ή ό,τι φανταστείς.'},
+{ic:'🦄',t:'Φτιάξε ένα αστείο πλάσμα',i:'Πάτα τα βελάκια ◀ ▶ και διάλεξε καπέλο, κεφάλι, ρούχα και παπούτσια. Δώσε του ένα όνομα!'},
+{ic:'🐝',t:'Η μέλισσα βρίσκει το λουλούδι',i:'Δώσε εντολές στη μέλισσα με τα βελάκια. Μετά πάτα ▶ και δες αν θα φτάσει στο λουλούδι! Πρόσεξε τις πέτρες.'},
+{ic:'🎵',t:'Φτιάξε τη δική σου μουσική',i:'Πάτα τα κουτάκια για να βάλεις νότες. Μετά πάτα ▶ και άκου τη μελωδία σου!'}];
+const done=Array(15).fill(false);const NP=15;let cur=0;
 function setDone(n){if(done[n])return;done[n]=true;$$('.tab')[n].classList.add('done');$('#sc').textContent='⭐ '+done.filter(Boolean).length+'/'+NP;beep(880,.2)}
 let AC;function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='el-GR';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
 // build shells
 const tabs=$('#tabs'),ps=$('#ps');
 PAGES.forEach((p,n)=>{const b=document.createElement('button');b.className='tab';b.innerHTML=p.ic+'<span class="ck">✔</span>';b.setAttribute('aria-label','Σελίδα '+(n+1)+': '+p.t);b.onclick=()=>go(n);tabs.appendChild(b);
- const d=document.createElement('section');d.className='panel';d.hidden=true;d.id='p'+n;d.style.setProperty('--c',['#ff6b57','#2ec4b6','#ffbf3f','#6c8cff','#b57bee','#4cc26e','#ffa726','#ef5da8','#29b6f6','#26a69a','#ab47bc'][n]);
+ const d=document.createElement('section');d.className='panel';d.hidden=true;d.id='p'+n;d.style.setProperty('--c',['#ff6b57','#2ec4b6','#ffbf3f','#6c8cff','#b57bee','#4cc26e','#ffa726','#ef5da8','#29b6f6','#26a69a','#ab47bc','#ff8a3d','#e84a9a','#19a7ce','#7bc043'][n]);
  d.innerHTML=`<div class="top"><div class="num">${n+1}</div><h2>${p.t}</h2><button class="say" aria-label="Άκουσε">🔊</button></div><p class="ins">${p.i}</p><div class="body"></div>`;
  $('.say',d).onclick=()=>say(p.t+'. '+p.i);ps.appendChild(d)});
 function go(n){cur=n;$$('.panel').forEach((x,k)=>x.hidden=k!==n);$$('.tab').forEach((x,k)=>x.classList.toggle('cur',k===n));$('#pv').disabled=n===0;$('#nt').disabled=n===NP-1;window.scrollTo({top:0,behavior:'smooth'})}
@@ -133,11 +156,14 @@ function startDrag(e,src,onEnd,onMove){e.preventDefault();const r=src.getBoundin
 const inRect=(x,y,el)=>{const r=el.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom};
 function saveCanvas(cv,name){cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})}
 // ---------- Page 1: paint
-(function(){const B=$('#p0 .body');B.innerHTML=`<div class="tools" id="pal"></div><div class="tools"><button class="tb on" data-s="6" aria-label="λεπτό"><i class="dot" style="width:6px;height:6px"></i></button><button class="tb" data-s="14" aria-label="μεσαίο"><i class="dot" style="width:14px;height:14px"></i></button><button class="tb" data-s="28" aria-label="χοντρό"><i class="dot" style="width:26px;height:26px"></i></button><button class="tb" id="rb" aria-label="ουράνιο τόξο">🌈</button><button class="tb" id="er" aria-label="γόμα">🧽</button><button class="tb" id="un" aria-label="αναίρεση">↩️</button><button class="tb" id="cl" aria-label="καθάρισε">🗑️</button><button class="tb" id="sv" aria-label="αποθήκευση">📷</button></div><canvas class="pc" id="cv" width="800" height="480" aria-label="πίνακας ζωγραφικής"></canvas>`;
+(function(){const B=$('#p0 .body');B.innerHTML=`<div class="tools" id="pal"></div><div class="tools"><button class="tb on" data-s="6" aria-label="λεπτό"><i class="dot" style="width:6px;height:6px"></i></button><button class="tb" data-s="14" aria-label="μεσαίο"><i class="dot" style="width:14px;height:14px"></i></button><button class="tb" data-s="28" aria-label="χοντρό"><i class="dot" style="width:26px;height:26px"></i></button><button class="tb" id="rb" aria-label="ουράνιο τόξο">🌈</button><button class="tb" id="er" aria-label="γόμα">🧽</button><button class="tb" id="un" aria-label="αναίρεση">↩️</button><button class="tb" id="cl" aria-label="καθάρισε">🗑️</button><button class="tb" id="sv" aria-label="αποθήκευση">📷</button></div><div class="tools szr"><button class="tb" id="sm1" aria-label="πιο λεπτή μύτη">➖</button><input type="range" id="sz1" min="2" max="60" value="6" aria-label="πάχος μαρκαδόρου"><button class="tb" id="bg1" aria-label="πιο χοντρή μύτη">➕</button><span class="szp"><i id="pv1" class="dot" style="width:6px;height:6px"></i></span></div><canvas class="pc" id="cv" width="800" height="480" aria-label="πίνακας ζωγραφικής"></canvas>`;
  const cv=$('#cv'),x=cv.getContext('2d');let col=COL[0],size=6,mode='pen',hue=0,drawing=false,last,strokes=0,hist=[];
  const wipe=()=>{x.fillStyle='#fff';x.fillRect(0,0,800,480)};wipe();
  COL.forEach((c,n)=>{const b=document.createElement('button');b.className='sw'+(n===0?' on':'');b.style.background=c;b.setAttribute('aria-label','χρώμα');b.onclick=()=>{col=c;mode='pen';$$('.sw',B).forEach(s=>s.classList.remove('on'));b.classList.add('on');$('#rb').classList.remove('on');$('#er').classList.remove('on')};$('#pal').appendChild(b)});
- $$('.tb[data-s]',B).forEach(b=>b.onclick=()=>{size=+b.dataset.s;$$('.tb[data-s]',B).forEach(s=>s.classList.remove('on'));b.classList.add('on')});
+ const szs=$('#sz1'),pv=$('#pv1');const setSz=v=>{size=Math.max(2,Math.min(60,Math.round(v)));szs.value=size;pv.style.width=pv.style.height=Math.min(size,44)+'px'};
+ $$('.tb[data-s]',B).forEach(b=>b.onclick=()=>{setSz(+b.dataset.s);$$('.tb[data-s]',B).forEach(s=>s.classList.remove('on'));b.classList.add('on')});
+ const free=()=>$$('.tb[data-s]',B).forEach(s=>s.classList.remove('on'));
+ szs.oninput=()=>{setSz(+szs.value);free()};$('#sm1').onclick=()=>{setSz(size*.8-.5);free()};$('#bg1').onclick=()=>{setSz(size*1.25+.5);free()};
  $('#rb').onclick=()=>{mode='rb';$$('.sw',B).forEach(s=>s.classList.remove('on'));$('#rb').classList.add('on');$('#er').classList.remove('on')};
  $('#er').onclick=()=>{mode='er';$$('.sw',B).forEach(s=>s.classList.remove('on'));$('#er').classList.add('on');$('#rb').classList.remove('on')};
  $('#un').onclick=()=>{const h=hist.pop();if(h)x.putImageData(h,0,0)};
@@ -150,15 +176,18 @@ function saveCanvas(cv,name){cv.toBlob(b=>{const a=document.createElement('a');a
  const end=()=>{if(drawing){drawing=false;strokes++;if(strokes>=3)setDone(0)}};cv.onpointerup=end;cv.onpointercancel=end;cv.onpointerleave=end;
 })();
 // ---------- boards (page 2 and 6)
-function board(B,cls,items,sz,need,pn){B.innerHTML=`<div class="stage ${cls}" id="st${pn}" style="--sz:${sz}px"><div class="trash" aria-label="κάδος">🗑️</div></div><div class="tray" id="tr${pn}" style="--sz:${sz>60?54:52}px"></div><div class="tools"><button class="tb" id="clr${pn}">🧽 Καθάρισε όλα</button></div><div class="msg" id="mg${pn}"></div>`;
- const st=$('#st'+pn),tr=$('#tr'+pn),tz=$('.trash',st);let count=0;
+function board(B,cls,items,sz,need,pn,rs){B.innerHTML=`<div class="stage ${cls}" id="st${pn}" style="--sz:${sz}px"><div class="trash" aria-label="κάδος">🗑️</div></div><div class="tray" id="tr${pn}" style="--sz:${sz>60?54:52}px"></div><div class="tools">${rs?`<button class="tb" id="big${pn}" aria-label="Μεγάλωσε">➕ Μεγάλωσε</button><button class="tb" id="sml${pn}" aria-label="Μίκρυνε">➖ Μίκρυνε</button>`:''}<button class="tb" id="clr${pn}">🧽 Καθάρισε όλα</button></div><div class="msg" id="mg${pn}"></div>`;
+ const st=$('#st'+pn),tr=$('#tr'+pn),tz=$('.trash',st);let count=0,sel=null;
+ const select=x=>{if(sel)sel.classList.remove('sel');sel=x;if(x)x.classList.add('sel')};
  const upd=()=>{count=$$('.stg',st).length;if(count>=need){setDone(pn);$('#mg'+pn).textContent='Μπράβο! Τι ωραίο έργο! 🌟'}};
  const hot=(x,y)=>tz.classList.toggle('hot',inRect(x,y,tz));
- function place(html,l,t){const s=document.createElement('div');s.className='stg';s.innerHTML=html;s.style.left=l+'px';s.style.top=t+'px';s.onpointerdown=e=>{startDrag(e,s,(x,y,ox,oy)=>{tz.classList.remove('hot');const r=st.getBoundingClientRect();if(inRect(x,y,tz)||!inRect(x,y,st)){s.remove();upd();return}
+ function place(html,l,t){const s=document.createElement('div');s.className='stg';s._k=1;s.innerHTML=html;s.style.left=l+'px';s.style.top=t+'px';s.onpointerdown=e=>{if(rs)select(s);startDrag(e,s,(x,y,ox,oy)=>{tz.classList.remove('hot');const r=st.getBoundingClientRect();if(inRect(x,y,tz)||!inRect(x,y,st)){if(sel===s)sel=null;s.remove();upd();return}
    s.style.left=Math.max(0,Math.min(r.width-s.offsetWidth,x-r.left-ox))+'px';s.style.top=Math.max(0,Math.min(r.height-s.offsetHeight,y-r.top-oy))+'px';st.appendChild(s)},hot)};st.appendChild(s);return s}
- items.forEach(h=>{const d=document.createElement('div');d.className='it';d.innerHTML=h;d.setAttribute('role','button');d.onpointerdown=e=>{startDrag(e,d,(x,y,ox,oy)=>{const r=st.getBoundingClientRect();if(inRect(x,y,st)&&!inRect(x,y,tz)){const s=place(h,0,0);const w=s.offsetWidth;s.style.left=Math.max(0,Math.min(r.width-w,x-r.left-ox*w/d.offsetWidth))+'px';s.style.top=Math.max(0,Math.min(r.height-w,y-r.top-oy*w/d.offsetWidth))+'px';upd()}})};tr.appendChild(d)});
- $('#clr'+pn).onclick=()=>{$$('.stg',st).forEach(s=>s.remove());$('#mg'+pn).textContent=''}}
-board($('#p1 .body'),'scene',['🌳','🌲','🌸','🌻','🌷','🍄','🏠','⛺','☀️','☁️','🌈','🐶','🐱','🐰','🐦','🦋','🐝','🐞','🐢','🚗','🚲','🎈','🪁','⚽','🍎','🦆','🐑','🐄','🌙','⭐'],56,5,1);
+ items.forEach(h=>{const d=document.createElement('div');d.className='it';d.innerHTML=h;d.setAttribute('role','button');d.onpointerdown=e=>{startDrag(e,d,(x,y,ox,oy)=>{const r=st.getBoundingClientRect();if(inRect(x,y,st)&&!inRect(x,y,tz)){const s=place(h,0,0);if(rs)select(s);const w=s.offsetWidth;s.style.left=Math.max(0,Math.min(r.width-w,x-r.left-ox*w/d.offsetWidth))+'px';s.style.top=Math.max(0,Math.min(r.height-w,y-r.top-oy*w/d.offsetWidth))+'px';upd()}})};tr.appendChild(d)});
+ $('#clr'+pn).onclick=()=>{$$('.stg',st).forEach(s=>s.remove());sel=null;$('#mg'+pn).textContent=''};
+ if(rs){const zoom=f=>{const m=$('#mg'+pn);if(!sel){m.textContent='Πάτα πρώτα ένα αντικείμενο στην εικόνα 👆';return}m.textContent='';const k=Math.max(.5,Math.min(3.2,sel._k*f));sel._k=k;const px=sz*k;sel.style.setProperty('--sz',px+'px');sel.style.fontSize=(px*.9)+'px';const r=st.getBoundingClientRect();sel.style.left=Math.max(0,Math.min(r.width-px,parseFloat(sel.style.left)))+'px';sel.style.top=Math.max(0,Math.min(r.height-px,parseFloat(sel.style.top)))+'px';beep(f>1?600:420,.06)};
+  $('#big'+pn).onclick=()=>zoom(1.25);$('#sml'+pn).onclick=()=>zoom(0.8)}}
+board($('#p1 .body'),'scene',['🌳','🌲','🌸','🌻','🌷','🍄','🏠','⛺','☀️','☁️','🌈','🐶','🐱','🐰','🐦','🦋','🐝','🐞','🐢','🚗','🚲','🎈','🪁','⚽','🍎','🦆','🐑','🐄','🌙','⭐'],56,5,1,true);
 const P=(c)=>`<svg viewBox="0 0 56 56">${c}</svg>`;
 const ROB=[
 P('<rect x="8" y="10" width="40" height="36" rx="10" fill="#2ec4b6"/><rect x="14" y="16" width="28" height="12" rx="4" fill="#fff" opacity=".35"/>'),
@@ -184,7 +213,7 @@ P('<path d="M28 48 C6 32 10 12 28 22 C46 12 50 32 28 48Z" fill="#ff4d6d"/>'),
 P('<path d="M30 4 L14 32 H26 L22 52 L42 22 H30Z" fill="#ffd93d" stroke="#27303f" stroke-width="3" stroke-linejoin="round"/>'),
 P('<path d="M28 6 l6 16 17 1 -13 11 5 17 -15 -9 -15 9 5 -17 -13 -11 17 -1z" fill="#ffd93d" stroke="#27303f" stroke-width="3" stroke-linejoin="round"/>'),
 P('<path d="M8 22 Q28 4 48 22 M15 30 Q28 18 41 30" fill="none" stroke="#4d8cff" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="40" r="4" fill="#4d8cff"/>')];
-board($('#p5 .body'),'rob',ROB,60,6,5);
+board($('#p5 .body'),'rob',ROB,60,6,5,true);
 // ---------- Page 3: sort
 (function(){const B=$('#p2 .body');const IT=[['🍎','f'],['🐶','z'],['🍌','f'],['🐱','z'],['🍇','f'],['🐰','z'],['🍓','f'],['🐦','z'],['🍊','f'],['🐟','z'],['🍐','f'],['🐢','z']].sort(()=>Math.random()-.5);
  B.innerHTML=`<div class="pool" id="pool"></div><div class="bins"><div class="bin" data-k="z" style="--c:#ff7a59"><b>🐾 Ζώα</b></div><div class="bin" data-k="f" style="--c:#4cc26e"><b>🍉 Φρούτα</b></div></div><div class="msg" id="mg2"></div><div class="tools"><button class="tb" id="rs2">↺ Ξανά</button></div>`;
@@ -234,6 +263,68 @@ dotPage(7,[[100,250],[100,150],[48,150],[200,48],[352,150],[300,150],[300,250],[
 dotPage(8,[[55,150],[100,105],[160,80],[230,90],[295,126],[350,92],[335,150],[350,208],[285,180],[230,210],[160,220],[100,195]],'#6cc6ff','<circle cx="110" cy="138" r="11" fill="#fff" stroke="#27303f" stroke-width="4"/><circle cx="113" cy="138" r="4.5" fill="#27303f"/><path d="M150 110 Q175 150 150 192" fill="none" stroke="#27303f" stroke-width="4" stroke-linecap="round"/><path d="M60 165 Q78 178 98 170" fill="none" stroke="#27303f" stroke-width="4" stroke-linecap="round"/>','ένα ψαράκι');
 dotPage(9,[[175,270],[175,225],[70,225],[115,160],[155,100],[200,48],[245,100],[285,160],[330,225],[225,225],[225,270]],'#7ddc8a','<rect x="178" y="228" width="44" height="40" fill="#a9703f"/><circle cx="165" cy="190" r="7" fill="#ff4d4d"/><circle cx="230" cy="165" r="7" fill="#ffd93d"/><circle cx="200" cy="120" r="7" fill="#6cc6ff"/><circle cx="130" cy="212" r="6" fill="#ffd93d"/><circle cx="270" cy="208" r="6" fill="#ff4d4d"/><path d="M200 8 l8 17 18 2 -14 12 4 18 -16 -10 -16 10 4 -18 -14 -12 18 -2z" fill="#ffd93d" stroke="#27303f" stroke-width="3" stroke-linejoin="round"/>','ένα δέντρο',false);
 dotPage(10,[[200,115],[150,50],[70,60],[40,120],[95,165],[60,225],[120,255],[172,205],[228,205],[280,255],[340,225],[305,165],[360,120],[330,60],[250,50]],'#b99bff','<ellipse cx="200" cy="170" rx="9" ry="46" fill="#27303f"/><path d="M196 128 Q180 95 160 85 M204 128 Q220 95 240 85" fill="none" stroke="#27303f" stroke-width="4" stroke-linecap="round"/><circle cx="105" cy="108" r="14" fill="#fff" opacity=".8"/><circle cx="295" cy="108" r="14" fill="#fff" opacity=".8"/><circle cx="115" cy="212" r="10" fill="#fff" opacity=".8"/><circle cx="285" cy="212" r="10" fill="#fff" opacity=".8"/>','μια πεταλούδα',false);
+// ---------- Page 12: magic stamp
+(function(){const B=$('#p11 .body');const ST=['⭐','❤️','🌸','🦋','🐟','☁️','🌈','🍀','🔥','❄️'];let em=ST[0],size=56,drawing=false,last=null,n=0,hist=[],mix=false,bg='#ffffff';
+ B.innerHTML=`<div class="sty" id="sty12"></div><div class="tools"><button class="tb on" data-z="36" aria-label="μικρή">•</button><button class="tb" data-z="56" aria-label="μεσαία">●</button><button class="tb" data-z="90" aria-label="μεγάλη">⬤</button><button class="tb" id="mx12">🎲 Ανάμεικτα</button></div><div class="sty" id="bgs12"></div><canvas class="cvx" id="cv12" width="800" height="560" aria-label="πίνακας με σφραγίδες"></canvas><div class="tools"><button class="tb" id="un12">↩️ Πίσω</button><button class="tb" id="cl12">🧽 Καθάρισε</button><button class="tb" id="sv12">💾 Σώσε</button></div><div class="msg" id="mg12"></div>`;
+ const cv=$('#cv12'),x=cv.getContext('2d');const wipe=()=>{x.fillStyle=bg;x.fillRect(0,0,800,560)};wipe();
+ ST.forEach((e,k)=>{const b=document.createElement('button');b.className='tb'+(k===0?' on':'');b.textContent=e;b.setAttribute('aria-label','σφραγίδα');b.onclick=()=>{em=e;mix=false;$('#mx12').classList.remove('on');$$('#sty12 .tb').forEach(t=>t.classList.remove('on'));b.classList.add('on')};$('#sty12').appendChild(b)});
+ ['#ffffff','#cfeeff','#ffe9b8','#d7f5d0','#27303f'].forEach(c=>{const b=document.createElement('button');b.className='sw'+(c==='#ffffff'?' on':'');b.style.background=c;b.setAttribute('aria-label','φόντο');b.onclick=()=>{hist.push(x.getImageData(0,0,800,560));bg=c;wipe();$$('#bgs12 .sw').forEach(t=>t.classList.remove('on'));b.classList.add('on')};$('#bgs12').appendChild(b)});
+ $$('.tb[data-z]',B).forEach(b=>b.onclick=()=>{size=+b.dataset.z;$$('.tb[data-z]',B).forEach(t=>t.classList.remove('on'));b.classList.add('on')});
+ $('#mx12').onclick=()=>{mix=!mix;$('#mx12').classList.toggle('on',mix)};
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*800/r.width,(e.clientY-r.top)*560/r.height]};
+ const stamp=p=>{x.save();x.translate(p[0],p[1]);x.rotate((Math.random()-.5)*.6);x.font=size+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(mix?ST[Math.floor(Math.random()*ST.length)]:em,0,0);x.restore();n++;if(n>=20)setDone(11)};
+ cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);hist.push(x.getImageData(0,0,800,560));if(hist.length>12)hist.shift();drawing=true;last=pos(e);stamp(last);beep(500+Math.random()*400,.05)};
+ cv.onpointermove=e=>{if(!drawing)return;const p=pos(e);if(Math.hypot(p[0]-last[0],p[1]-last[1])>size*.75){stamp(p);last=p}};
+ const end=()=>{drawing=false};cv.onpointerup=end;cv.onpointercancel=end;
+ $('#un12').onclick=()=>{const h=hist.pop();if(h)x.putImageData(h,0,0)};
+ $('#cl12').onclick=()=>{hist.push(x.getImageData(0,0,800,560));wipe()};
+ $('#sv12').onclick=()=>saveCanvas(cv,'sfragida.png');
+})();
+// ---------- Page 13: creature maker
+(function(){const B=$('#p12 .body');
+ const R=[{a:['🎩','👑','🧢','🎓','👒','⛑️','🪖','—'],s:56},{a:['🐶','🐱','🐰','🦁','🐸','🐵','🐼','🐷','🦄','🐙','🐲','🦊'],s:96},{a:['👕','🧥','👗','🦺','🥋','🎽','👘','🧸'],s:80},{a:['👟','🥾','🩴','👠','🧦','🩰','⛸️','🛼'],s:56}];
+ const idx=R.map(()=>0),ch=R.map(()=>false);
+ B.innerHTML=`<div class="cr" id="cr13"></div><div class="tools"><button class="tb" id="rn13">🎲 Τυχαίο</button></div><div class="msg" id="mg13"></div>`;
+ const box=$('#cr13');
+ R.forEach((r,i)=>{const row=document.createElement('div');row.className='crr';row.innerHTML=`<button class="tb" aria-label="προηγούμενο">◀</button><div class="big" style="font-size:${r.s}px"></div><button class="tb" aria-label="επόμενο">▶</button>`;const bp=row.children[0],bn=row.children[2];
+  const set=d=>{idx[i]=(idx[i]+d+r.a.length)%r.a.length;ch[i]=true;draw();beep(440+i*120,.06)};bp.onclick=()=>set(-1);bn.onclick=()=>set(1);box.appendChild(row)});
+ const inp=document.createElement('input');inp.placeholder='Γράψε το όνομά του';inp.setAttribute('aria-label','όνομα');box.appendChild(inp);
+ function draw(){$$('.big',box).forEach((b,i)=>b.textContent=R[i].a[idx[i]]);if(ch.every(Boolean)){setDone(12);$('#mg13').textContent='Τι αστείο πλάσμα! 🎉'}}
+ $('#rn13').onclick=()=>{R.forEach((r,i)=>{idx[i]=Math.floor(Math.random()*r.a.length);ch[i]=true});draw();beep(700,.1)};
+ draw();
+})();
+// ---------- Page 14: bee coding
+(function(){const B=$('#p13 .body');
+ const L=[{s:[0,1],g:[3,1],r:[]},{s:[0,3],g:[4,0],r:[[1,3],[1,2]]},{s:[0,0],g:[4,3],r:[[2,0],[2,1],[2,2]]}];
+ let lv=0,prog=[],running=false,tk=0;const ARW={U:'⬆️',D:'⬇️',L:'⬅️',R:'➡️'};
+ B.innerHTML=`<div class="msg" id="lv14" style="margin:0"></div><div class="gridb" id="gr14"></div><div class="prog" id="pg14" aria-label="εντολές"></div><div class="tools"><button class="tb" data-m="U" aria-label="πάνω">⬆️</button><button class="tb" data-m="D" aria-label="κάτω">⬇️</button><button class="tb" data-m="L" aria-label="αριστερά">⬅️</button><button class="tb" data-m="R" aria-label="δεξιά">➡️</button></div><div class="tools"><button class="tb" id="bk14">⌫ Σβήσε</button><button class="tb" id="go14" style="background:#d9f5d2">▶ Πάμε!</button><button class="tb" id="rs14">↺ Ξανά</button></div><div class="msg" id="mg14"></div>`;
+ const gr=$('#gr14'),pg=$('#pg14'),mg=$('#mg14');
+ function draw(pos,bump){const l=L[lv];gr.innerHTML='';for(let y=0;y<4;y++)for(let x=0;x<5;x++){const c=document.createElement('div');c.className='gc';let t='';if(l.r.some(a=>a[0]===x&&a[1]===y))t='🪨';if(l.g[0]===x&&l.g[1]===y)t='🌻';if(pos[0]===x&&pos[1]===y){t='🐝';if(bump)c.classList.add('bump')}c.textContent=t;gr.appendChild(c)}
+  pg.innerHTML='';prog.forEach(m=>{const s=document.createElement('span');s.textContent=ARW[m];pg.appendChild(s)});$('#lv14').textContent='Επίπεδο '+(lv+1)+' από 3'}
+ function reset(){tk++;running=false;draw(L[lv].s)}
+ $$('.tb[data-m]',B).forEach(b=>b.onclick=()=>{if(running||prog.length>=14)return;prog.push(b.dataset.m);mg.textContent='';draw(L[lv].s);beep(500,.05)});
+ $('#bk14').onclick=()=>{if(running)return;prog.pop();draw(L[lv].s)};
+ $('#rs14').onclick=()=>{prog=[];mg.textContent='';reset()};
+ $('#go14').onclick=()=>{if(running||!prog.length)return;running=true;const me=++tk;const l=L[lv];let p=l.s.slice(),i=0;mg.textContent='';draw(p);
+  const step=()=>{if(me!==tk)return;if(i>=prog.length){running=false;if(p[0]===l.g[0]&&p[1]===l.g[1])win();else{mg.textContent='Δεν έφτασε στο λουλούδι. Δοκίμασε ξανά! 🙂';setTimeout(()=>{if(me===tk)draw(l.s)},900)}return}
+   const m=prog[i++],q=[p[0]+(m==='R')-(m==='L'),p[1]+(m==='D')-(m==='U')];
+   if(q[0]<0||q[0]>4||q[1]<0||q[1]>3||l.r.some(a=>a[0]===q[0]&&a[1]===q[1])){draw(p,true);beep(200,.25);running=false;mg.textContent='Ωχ! Χτύπησε. Άλλαξε τις εντολές και ξαναδοκίμασε! 🙂';setTimeout(()=>{if(me===tk)draw(l.s)},900);return}
+   p=q;draw(p);beep(500+i*40,.08);setTimeout(step,500)};setTimeout(step,300)};
+ function win(){beep(900,.3);if(lv<2){mg.innerHTML='Μπράβο! Η μέλισσα βρήκε το λουλούδι! 🌻 <button class="tb" id="nx14">Επόμενο επίπεδο ▶</button>';$('#nx14').onclick=()=>{lv++;prog=[];mg.textContent='';reset()}}else{mg.textContent='Μπράβο! Τα κατάφερες και στα 3 επίπεδα! 🎉';setDone(13)}}
+ draw(L[0].s);
+})();
+// ---------- Page 15: music
+(function(){const B=$('#p14 .body');const N=[['🐦',523,'#ffd93d'],['🐱',440,'#ff9f1c'],['🐶',392,'#4cc26e'],['🐸',330,'#4d8cff'],['🐮',262,'#b57bee']];const C=8;const on=N.map(()=>Array(C).fill(false));let playing=false,step=0,timer=null,played=false;
+ B.innerHTML=`<div class="mus" id="mu15"></div><div class="tools"><button class="tb" id="pl15" style="background:#d9f5d2">▶ Παίξε</button><button class="tb" id="rn15">🎲 Τυχαία</button><button class="tb" id="cl15">🧽 Καθάρισε</button></div><div class="msg" id="mg15"></div>`;
+ const mu=$('#mu15');const cells=N.map(()=>[]);
+ N.forEach((n,r)=>{const l=document.createElement('div');l.className='lb';l.textContent=n[0];mu.appendChild(l);for(let c=0;c<C;c++){const b=document.createElement('button');b.className='mc';b.style.setProperty('--k',n[2]);b.setAttribute('aria-label','νότα');b.onclick=()=>{on[r][c]=!on[r][c];b.classList.toggle('on',on[r][c]);if(on[r][c])beep(n[1],.15)};mu.appendChild(b);cells[r].push(b)}});
+ const count=()=>on.flat().filter(Boolean).length;
+ function stop(){playing=false;clearInterval(timer);$('#pl15').textContent='▶ Παίξε';cells.flat().forEach(b=>b.classList.remove('ph'))}
+ function tick(){if($('#p14').hidden){stop();return}cells.flat().forEach(b=>b.classList.remove('ph'));N.forEach((n,r)=>{cells[r][step].classList.add('ph');if(on[r][step])beep(n[1],.28)});step=(step+1)%C}
+ $('#pl15').onclick=()=>{if(playing){stop();return}if(count()<3){$('#mg15').textContent='Βάλε πρώτα μερικές νότες! 🎶';return}$('#mg15').textContent='';playing=true;step=0;$('#pl15').textContent='⏹ Σταμάτα';tick();timer=setInterval(tick,320);if(!played){played=true;setTimeout(()=>{setDone(14);$('#mg15').textContent='Μπράβο, έφτιαξες μουσική! 🎉'},1500)}};
+ $('#rn15').onclick=()=>{N.forEach((n,r)=>{for(let c=0;c<C;c++){on[r][c]=Math.random()<.22;cells[r][c].classList.toggle('on',on[r][c])}});beep(600,.1)};
+ $('#cl15').onclick=()=>{stop();N.forEach((n,r)=>{for(let c=0;c<C;c++){on[r][c]=false;cells[r][c].classList.remove('on')}});$('#mg15').textContent=''};
+})();
 go(0);
 </script>
 </body>

@@ -29,7 +29,7 @@ h1{font:700 clamp(17px,3.6vw,26px)/1.2 'Comfortaa',sans-serif;margin:0;color:#ff
 .badge{background:#c0392b;color:#fff;border-radius:18px;padding:3px 14px;font:700 14px 'Comfortaa',sans-serif}
 .ttl{font:700 clamp(19px,3.6vw,24px) 'Comfortaa',sans-serif;color:#0f3b6e}
 .say{display:flex;gap:12px;align-items:flex-start;background:#eaf3ff;border-radius:20px;padding:10px 14px;margin:6px 0 12px}
-.av{font-size:46px;line-height:1;flex:none;animation:bob 2.4s ease-in-out infinite}
+.av{font-size:46px;line-height:1;flex:none;animation:bob 2.4s ease-in-out infinite;width:52px;height:52px;display:flex;align-items:center;justify-content:center}.av svg{width:100%;height:100%;display:block}
 @keyframes bob{50%{transform:translateY(-5px) rotate(-4deg)}}
 .say p{margin:0;font-size:clamp(15px,2.6vw,18px);line-height:1.45}
 .q{font:700 clamp(18px,3.2vw,22px)/1.35 'Comfortaa',sans-serif;margin:8px 0 12px;text-align:center}
@@ -67,7 +67,7 @@ h1{font:700 clamp(17px,3.6vw,26px)/1.2 'Comfortaa',sans-serif;margin:0;color:#ff
 .grid{position:relative;display:grid;grid-template-columns:repeat(5,var(--c));grid-template-rows:repeat(5,var(--c));--c:clamp(50px,13vw,70px);border-radius:16px;overflow:hidden;border:4px solid #0f3b6e}
 .cell{display:flex;align-items:center;justify-content:center;font-size:calc(var(--c)*.62);background:#eef6ff}
 .cell:nth-child(even){background:#dcebfa}
-.elf{position:absolute;width:var(--c);height:var(--c);display:flex;align-items:center;justify-content:center;font-size:calc(var(--c)*.66);transition:left .3s,top .3s;z-index:2}
+.elf{position:absolute;width:20%;height:20%;display:flex;align-items:center;justify-content:center;transition:left .3s,top .3s;z-index:2}.elf svg{width:86%;height:86%;display:block}.elf.hit svg{transform:rotate(90deg);filter:grayscale(.6)}.elf.win svg{animation:bob .6s infinite}
 .prog{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:46px;background:#eaf3ff;border-radius:14px;padding:6px;width:100%}
 .cmd{width:40px;height:40px;border-radius:10px;background:#fff;border:2px solid #b9c8da;display:flex;align-items:center;justify-content:center;font-size:21px}
 .cmd.run{background:#ffd75e;border-color:#f0a81a}
@@ -110,7 +110,8 @@ h1{font:700 clamp(17px,3.6vw,26px)/1.2 'Comfortaa',sans-serif;margin:0;color:#ff
 </div>
 <script>
 const NAMES=["Μάγια το ξωτικό","Τάκης το ξωτικό","Άννα το ξωτικό","Νίκος το ξωτικό","Ελφ-Ελένη","Κώστας το ξωτικό","Παναγιώτα","Μάγια το ξωτικό","Σοφία το ξωτικό","Δημήτρης το ξωτικό","Βασιλική το ξωτικό","Θάνος το ξωτικό","Εύα το ξωτικό","Άγιος Βασίλης"];
-const AV=["🧝‍♀️","🧝","🧝‍♀️","🧝","🧝‍♀️","🧝","🧝‍♀️","🧝‍♀️","🧝‍♀️","🧝","🧝‍♀️","🧝","🧝‍♀️","🎅"];
+const ELFSVG='<svg viewBox="0 0 64 64" aria-label="ξωτικό" role="img"><path d="M32 4 L46 28 H18 Z" fill="#2e9e4f"/><circle cx="32" cy="5" r="4.5" fill="#fff"/><rect x="16" y="26" width="32" height="6" rx="3" fill="#c0392b"/><path d="M13 36 L4 29 L16 31 Z M51 36 L60 29 L48 31 Z" fill="#f6c8a0"/><circle cx="32" cy="40" r="15" fill="#fbd5b0"/><circle cx="26" cy="38" r="2.3" fill="#27303f"/><circle cx="38" cy="38" r="2.3" fill="#27303f"/><path d="M26 45 Q32 51 38 45" fill="none" stroke="#b5483a" stroke-width="2.6" stroke-linecap="round"/><circle cx="22" cy="44" r="2.6" fill="#ff9aa2" opacity=".7"/><circle cx="42" cy="44" r="2.6" fill="#ff9aa2" opacity=".7"/><path d="M18 54 Q32 66 46 54 L44 63 H20Z" fill="#2e9e4f"/></svg>';
+const AV=[ELFSVG,ELFSVG,ELFSVG,ELFSVG,ELFSVG,ELFSVG,ELFSVG,ELFSVG,ELFSVG,ELFSVG,ELFSVG,ELFSVG,ELFSVG,"🎅"];
 const M=[
 {t:"Το χαλασμένο εργαστήριο",art:"💻",say:"Βοήθεια! Ο υπολογιστής του εργαστηρίου των δώρων χάλασε και δεν θυμόμαστε πώς λειτουργεί. Θα μας βοηθήσεις να τον φτιάξουμε;",type:"mc",qs:[
  {q:"Ποιο μέρος είναι ο «εγκέφαλος» του υπολογιστή που κάνει όλους τους υπολογισμούς;",o:["🧠 Επεξεργαστής (CPU)","🖥️ Οθόνη","🖱️ Ποντίκι","🔊 Ηχείο"],a:0},
@@ -189,9 +190,9 @@ function ord(a,m){let nx=0;const idx=m.steps.map((_,n)=>n).sort((x,y)=>(x*7+3)%4
 function robot(a,m){const G={start:[0,4],gift:[4,0],trees:[[2,4],[2,3],[2,2],[4,2],[1,2]]};let prog=[],busy=false;
  a.innerHTML=`<div class="gwrap"><div class="grid" id="gr"></div><div class="prog" id="pg" aria-label="πρόγραμμα"></div><div class="arrows" id="ar"></div><div class="row" style="margin-top:0"><button class="btn" id="run">▶ Τρέξε</button><button class="btn grey" id="del">⌫ Σβήσε</button><button class="btn grey" id="clr">✖ Καθάρισε</button></div></div><div class="fb" id="fb" role="status" aria-live="polite"></div>`;
  const gr=$('#gr');for(let y=0;y<5;y++)for(let x=0;x<5;x++){const c=document.createElement('div');c.className='cell';c.textContent=G.trees.some(t=>t[0]===x&&t[1]===y)?'🎄':(x===G.gift[0]&&y===G.gift[1]?'🎁':'');gr.appendChild(c)}
- const elf=document.createElement('div');elf.className='elf';elf.textContent='🧝';gr.appendChild(elf);
+ const elf=document.createElement('div');elf.className='elf';elf.innerHTML=ELFSVG;gr.appendChild(elf);
  const cs=()=>parseFloat(getComputedStyle(gr).getPropertyValue('--c')||'60');const cell=()=>gr.firstChild.getBoundingClientRect().width;
- const put=(x,y)=>{const c=cell();elf.style.left=x*c+'px';elf.style.top=y*c+'px'};setTimeout(()=>put(...G.start),30);addEventListener('resize',()=>put(...G.start));
+ const put=(x,y)=>{elf.style.left=x*20+'%';elf.style.top=y*20+'%'};put(...G.start);
  const D={'⬆️':[0,-1],'⬇️':[0,1],'⬅️':[-1,0],'➡️':[1,0]};
  const draw=h=>{$('#pg').innerHTML=prog.map((p,n)=>`<div class="cmd ${h===n?'run':''}">${p}</div>`).join('')};draw();
  Object.keys(D).forEach(k=>{const b=document.createElement('button');b.className='opt';b.textContent=k;b.setAttribute('aria-label',k);b.onclick=()=>{if(busy||prog.length>=14)return;prog.push(k);beep(500,.05);draw()};$('#ar').appendChild(b)});
@@ -199,11 +200,11 @@ function robot(a,m){const G={start:[0,4],gift:[4,0],trees:[[2,4],[2,3],[2,2],[4,
  const sl=t=>new Promise(r=>setTimeout(r,t));
  $('#run').onclick=async()=>{if(busy||!prog.length)return;busy=true;let [x,y]=G.start;put(x,y);await sl(350);let res='';
   for(let n=0;n<prog.length;n++){draw(n);const [dx,dy]=D[prog[n]];const nx=x+dx,ny=y+dy;
-   if(nx<0||ny<0||nx>4||ny>4||G.trees.some(t=>t[0]===nx&&t[1]===ny)){res='hit';elf.textContent='😵';await sl(500);break}
+   if(nx<0||ny<0||nx>4||ny>4||G.trees.some(t=>t[0]===nx&&t[1]===ny)){res='hit';elf.classList.add('hit');await sl(500);break}
    x=nx;y=ny;put(x,y);beep(450+n*30,.08);await sl(380);if(x===G.gift[0]&&y===G.gift[1]){res='win';break}}
   draw();busy=false;
-  if(res==='win'){elf.textContent='🥳';$('#fb').className='fb g';$('#fb').textContent='Το ξωτικό πήρε το δώρο! 🎁';$('#run').disabled=true;setTimeout(finish,900)}
-  else{mist++;bad();$('#fb').className='fb b';$('#fb').textContent=res==='hit'?'Μπαμ! Χτύπησε σε έλατο ή στον τοίχο. Διόρθωσε το πρόγραμμα!':'Δεν έφτασε στο δώρο. Πρόσθεσε εντολές!';await sl(500);elf.textContent='🧝';put(...G.start)}}}
+  if(res==='win'){elf.classList.add('win');$('#fb').className='fb g';$('#fb').textContent='Το ξωτικό πήρε το δώρο! 🎁';$('#run').disabled=true;setTimeout(finish,900)}
+  else{mist++;bad();$('#fb').className='fb b';$('#fb').textContent=res==='hit'?'Μπαμ! Χτύπησε σε έλατο ή στον τοίχο. Διόρθωσε το πρόγραμμα!':'Δεν έφτασε στο δώρο. Πρόσθεσε εντολές!';await sl(500);elf.classList.remove('hit');put(...G.start)}}}
 function multi(a,m){let r=0;(function round(){const R=m.rounds[r];let sel=new Set();
  a.innerHTML=`<div class="q">${R.q}</div><div class="opts" id="o"></div><div class="row"><button class="btn alt" id="ck">Έλεγχος ✔</button></div><div class="fb" id="fb" role="status" aria-live="polite"></div>`;
  R.o.forEach((t,n)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=()=>{if(sel.has(n)){sel.delete(n);b.classList.remove('sel')}else{sel.add(n);b.classList.add('sel')}b.setAttribute('aria-pressed',sel.has(n));beep(sel.has(n)?700:420,.06)};$('#o').appendChild(b)});
@@ -224,7 +225,7 @@ rs();addEventListener('resize',rs);
  conf=conf.filter(c=>c.l>0);conf.forEach(c=>{c.x+=c.vx;c.y+=c.vy;c.vy+=.3;c.l--;cx.fillStyle=c.c;cx.fillRect(c.x,c.y,c.s,c.s*.6)});requestAnimationFrame(f)})();
 $('#fs').onclick=()=>{const d=document.documentElement;if(!document.fullscreenElement){(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d)}else document.exitFullscreen()};
 // intro
-function intro(){stage.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:72px;animation:bob 2.4s infinite">🎅</div><div class="ttl" style="font-size:28px;margin:4px 0">Η Αποστολή του Άγιου Βασίλη</div><div class="say" style="text-align:left"><div class="av">🧝‍♀️</div><p><b>Μάγια το ξωτικό:</b> Γεια σου, μικρέ πληροφορικέ! Ο Άγιος Βασίλης έχει πρόβλημα με τα υπολογιστικά του συστήματα. Θα λύσεις 13 αποστολές, θα εκτοξεύσεις το έλκηθρο και θα πάρεις πιστοποιητικό!</p></div><div class="row"><button class="btn" id="st">▶ Ξεκίνα την αποστολή</button></div></div>`;$('#st').onclick=()=>{i=0;go()};upd()}
+function intro(){stage.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:72px;animation:bob 2.4s infinite">🎅</div><div class="ttl" style="font-size:28px;margin:4px 0">Η Αποστολή του Άγιου Βασίλη</div><div class="say" style="text-align:left"><div class="av">${ELFSVG}</div><p><b>Μάγια το ξωτικό:</b> Γεια σου, μικρέ πληροφορικέ! Ο Άγιος Βασίλης έχει πρόβλημα με τα υπολογιστικά του συστήματα. Θα λύσεις 13 αποστολές, θα εκτοξεύσεις το έλκηθρο και θα πάρεις πιστοποιητικό!</p></div><div class="row"><button class="btn" id="st">▶ Ξεκίνα την αποστολή</button></div></div>`;$('#st').onclick=()=>{i=0;go()};upd()}
 intro();
 </script>
 </body>
